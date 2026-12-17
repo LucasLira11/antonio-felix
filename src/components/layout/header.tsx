@@ -185,7 +185,7 @@ export function Header() {
                 >
                   <span className="display text-[clamp(2.75rem,13vw,4.5rem)] leading-none">{item.label}</span>
                   <span className={cn("annot", isActive(item.href) ? "text-redline-lt" : "text-fog")}>
-                    Folha {item.sheet}
+                    {item.sheet}
                   </span>
                 </Link>
               </li>

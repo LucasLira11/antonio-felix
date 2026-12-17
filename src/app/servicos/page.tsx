@@ -5,11 +5,11 @@ import { Provisional, SectionLabel } from "@/components/ui/annotations";
 import { ArrowRight } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
 import { process, services } from "@/content/services";
-import { site } from "@/content/site";
+import { site, whatsappUrl } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Serviços",
-  description: `Serviços e forma de trabalho de ${site.name}.`,
+  description: `Reforma e ampliação, projeto de casa nova e legalização na prefeitura com ${site.name}, ${site.discipline.toLowerCase()} em ${site.place}.`,
   alternates: { canonical: "/servicos" },
 };
 
@@ -21,7 +21,7 @@ export default function ServicesPage() {
       <section aria-labelledby="services-title" className="shell pb-16 pt-12 md:pb-24 md:pt-20">
         <div className="grid-12 items-end gap-y-8">
           <div className="col-span-12 md:col-span-7">
-            <SectionLabel index="03" className="mb-6">Atuação</SectionLabel>
+            <SectionLabel index="03" className="mb-6">O que ele faz</SectionLabel>
             <h1 id="services-title" className="display-xl">Serviços</h1>
           </div>
           <div className="col-span-12 md:col-span-4 md:col-start-9">
@@ -34,7 +34,7 @@ export default function ServicesPage() {
                 </p>
               </div>
             ) : (
-              <p className="text-graphite">Do primeiro estudo ao acompanhamento da obra.</p>
+              <p className="body-lg text-graphite">Da primeira conversa ao projeto pronto — e, quando precisa, até a aprovação na prefeitura. Atendimento em {site.serviceArea}.</p>
             )}
           </div>
         </div>
@@ -72,8 +72,8 @@ export default function ServicesPage() {
         <div className="shell section-y">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <SectionLabel index="B" tone="dark">Processo</SectionLabel>
-              <h2 id="process-title" className="display-lg mt-6">Etapas de trabalho</h2>
+              <SectionLabel index="B" tone="dark">Passo a passo</SectionLabel>
+              <h2 id="process-title" className="display-lg mt-6">Como funciona</h2>
             </div>
             {process.provisional && <Provisional tone="dark" />}
           </div>
@@ -95,11 +95,17 @@ export default function ServicesPage() {
       <section className="shell section-y">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <p className="display-lg max-w-[18ch]">
-            Tem um terreno, um imóvel ou uma <em className="italic">ideia</em>?
+            Tem uma <em className="italic">obra</em> em mente?
           </p>
-          <Link href="/contato" className="btn group">
-            Conversar sobre um projeto <ArrowRight className="arrow" />
-          </Link>
+          {whatsappUrl() ? (
+            <a href={whatsappUrl()!} target="_blank" rel="noopener noreferrer" className="btn group">
+              Chamar no WhatsApp <ArrowRight className="arrow" />
+            </a>
+          ) : (
+            <Link href="/contato" className="btn group">
+              Conversar sobre a obra <ArrowRight className="arrow" />
+            </Link>
+          )}
         </div>
       </section>
     </Page>

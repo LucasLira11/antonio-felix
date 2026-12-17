@@ -1,15 +1,12 @@
 /**
  * SERVIÇOS
  * ---------------------------------------------------------------
- * Os serviços reais de Antônio Félix AINDA NÃO FORAM CONFIRMADOS.
+ * Serviços confirmados: reforma e ampliação, projeto de casa nova e
+ * legalização na prefeitura. Os textos de cada um ainda são
+ * PROVISÓRIOS — revise com o Antônio (ajuste o que entra em cada serviço).
  *
- * A lista abaixo é apenas uma ESTRUTURA DE EXEMPLO, com áreas comuns
- * em escritórios de arquitetura, para mostrar como a página se comporta.
- * Cada item tem `confirmed: false` — enquanto estiver assim, o site
- * exibe a marcação "a confirmar".
- *
- * Para publicar: mantenha apenas os serviços realmente prestados,
- * ajuste os textos e altere `confirmed` para `true`.
+ * `confirmed: true` = o serviço é oferecido de verdade.
+ * Para adicionar um serviço, copie um item e troque os textos.
  */
 
 export type Service = {
@@ -23,47 +20,39 @@ export type Service = {
 export const services: Service[] = [
   {
     code: "S—01",
-    title: "Projeto de arquitetura",
+    title: "Reforma e ampliação",
     summary:
-      "Exemplo de estrutura: do estudo preliminar ao projeto executivo de uma edificação nova.",
-    scope: ["Estudo preliminar", "Anteprojeto", "Projeto legal", "Projeto executivo"],
-    confirmed: false,
+      "Para quem quer mudar a casa que já tem: aumentar um cômodo, abrir a cozinha, aproveitar a laje ou subir mais um andar — com tudo planejado antes de quebrar a primeira parede.",
+    scope: ["Visita e medição da casa", "Estudo do que dá para fazer", "Projeto da reforma", "Mais um andar / laje"],
+    confirmed: true,
   },
   {
     code: "S—02",
-    title: "Arquitetura de interiores",
+    title: "Projeto de casa nova",
     summary:
-      "Exemplo de estrutura: projeto de interiores com definição de layout, materiais, iluminação e mobiliário.",
-    scope: ["Layout", "Marcenaria", "Iluminação", "Especificação de materiais"],
-    confirmed: false,
+      "Para quem tem um terreno e quer construir do zero: a casa pensada para a sua família, o seu terreno e o seu orçamento, do primeiro desenho ao projeto para levar à obra.",
+    scope: ["Conversa sobre o que a família precisa", "Estudo da casa no terreno", "Projeto completo para a obra"],
+    confirmed: true,
   },
   {
     code: "S—03",
-    title: "Reforma e requalificação",
+    title: "Legalização na prefeitura",
     summary:
-      "Exemplo de estrutura: intervenção em edificações existentes, adequando uso, conforto e linguagem.",
-    scope: ["Levantamento", "Diagnóstico", "Projeto de intervenção"],
-    confirmed: false,
-  },
-  {
-    code: "S—04",
-    title: "Acompanhamento de obra",
-    summary:
-      "Exemplo de estrutura: visitas técnicas e apoio às decisões durante a execução.",
-    scope: ["Visitas técnicas", "Compatibilização", "Apoio a fornecedores"],
-    confirmed: false,
+      "Para quem precisa regularizar o imóvel ou aprovar uma obra: levantamento da situação, projeto dentro das regras e entrada do processo na prefeitura.",
+    scope: ["Levantamento do imóvel", "Projeto para aprovação", "Acompanhamento do processo"],
+    confirmed: true,
   },
 ];
 
 /**
- * ETAPAS DO PROCESSO — também provisórias.
+ * COMO FUNCIONA — etapas em linguagem simples. PROVISÓRIO.
  */
 export const process = {
   provisional: true,
   steps: [
-    { n: "01", title: "Conversa inicial", text: "Texto provisório: entendimento do desejo, do terreno ou do imóvel, do programa e do orçamento." },
-    { n: "02", title: "Estudo", text: "Texto provisório: primeiras hipóteses de implantação, volumetria e organização dos espaços." },
-    { n: "03", title: "Desenvolvimento", text: "Texto provisório: detalhamento técnico, materiais e compatibilização com projetos complementares." },
-    { n: "04", title: "Obra", text: "Texto provisório: acompanhamento da execução até a entrega." },
+    { n: "01", title: "Conversa", text: "Você conta pelo WhatsApp o que quer fazer. Já dá para tirar as primeiras dúvidas e combinar uma visita." },
+    { n: "02", title: "Visita e medição", text: "O Antônio vai até a casa ou o terreno, mede tudo e entende a situação do imóvel." },
+    { n: "03", title: "Projeto", text: "Você vê a proposta, opina, ajusta — e recebe o projeto pronto para a obra." },
+    { n: "04", title: "Prefeitura", text: "Quando precisa de aprovação ou legalização, o processo é preparado e acompanhado até o fim." },
   ],
 };

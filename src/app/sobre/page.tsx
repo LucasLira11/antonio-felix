@@ -11,7 +11,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Sobre",
-  description: `Trajetória, formação e filosofia de trabalho de ${site.name}.`,
+  description: `Conheça ${site.name}, ${site.discipline.toLowerCase()} em ${site.place}: história, formação e jeito de trabalhar.`,
   alternates: { canonical: "/sobre" },
 };
 
@@ -26,7 +26,7 @@ export default function AboutPage() {
             <h1 id="about-title" className="display-xl">
               Antônio <em className="italic">Félix</em>
             </h1>
-            <LevelLine className="mt-6" label={site.discipline} />
+            <LevelLine className="mt-6" label={`${site.discipline} · ${site.place}`} />
             <Reveal className="mt-12 md:mt-20">
               <p className="lede max-w-[26ch]">{about.intro.lead}</p>
               {about.intro.provisional && <Provisional className="mt-5" label="Texto provisório" />}
@@ -42,7 +42,7 @@ export default function AboutPage() {
               <PhotoSlot ratio="4 / 5" label="Fotografia profissional — a inserir" />
             )}
             <p className="annot mt-3 text-graphite">
-              <span className="text-redline">Fig. 01</span> Retrato
+              <span className="text-redline">Foto</span> Antônio Félix
             </p>
           </div>
         </div>
@@ -53,7 +53,7 @@ export default function AboutPage() {
         <div className="grid-12 gap-y-8 border-t border-ink pt-8">
           <div className="col-span-12 md:col-span-4">
             <SectionLabel index="A">Trajetória</SectionLabel>
-            <h2 id="trajectory-title" className="display-lg mt-6">Percurso</h2>
+            <h2 id="trajectory-title" className="display-lg mt-6">História</h2>
             {about.trajectory.provisional && <Provisional className="mt-5" />}
           </div>
           <div className="col-span-12 md:col-span-7 md:col-start-6">
@@ -89,8 +89,8 @@ export default function AboutPage() {
       {/* Filosofia */}
       <section aria-labelledby="philosophy-title" className="on-dark bg-ink text-paper">
         <div className="shell section-y">
-          <SectionLabel index="D" tone="dark">Filosofia de trabalho</SectionLabel>
-          <h2 id="philosophy-title" className="sr-only">Filosofia de trabalho</h2>
+          <SectionLabel index="D" tone="dark">Jeito de trabalhar</SectionLabel>
+          <h2 id="philosophy-title" className="sr-only">Jeito de trabalhar</h2>
           <Reveal>
             <blockquote className="display-lg mt-10 max-w-[22ch]">
               <span className="text-redline-lt" aria-hidden="true">“</span>
@@ -113,8 +113,8 @@ export default function AboutPage() {
       <section aria-labelledby="specialties-title" className="shell section-y">
         <div className="grid-12 gap-y-10">
           <div className="col-span-12 md:col-span-4">
-            <SectionLabel index="E">Especialidades</SectionLabel>
-            <h2 id="specialties-title" className="display-lg mt-6">Campos de atuação</h2>
+            <SectionLabel index="E">Serviços</SectionLabel>
+            <h2 id="specialties-title" className="display-lg mt-6">O que ele faz</h2>
             {about.specialties.provisional && <Provisional className="mt-5" label="A confirmar" />}
           </div>
           <ul className="col-span-12 md:col-span-7 md:col-start-6">

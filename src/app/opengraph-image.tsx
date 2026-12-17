@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { site } from "@/content/site";
 
-export const alt = `${site.name} — ${site.discipline}`;
+export const alt = `${site.name} — ${site.discipline} em ${site.place}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -38,9 +38,9 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 18, letterSpacing: 2, color: "#56595c" }}>
-          <span>PORTFÓLIO</span>
           <span>{site.discipline.toUpperCase()}</span>
-          <span>FOLHA 00</span>
+          <span>{site.place.toUpperCase()}</span>
+          <span>REFORMA · CASA NOVA · LEGALIZAÇÃO</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontFamily: "Serif", fontSize: 196, lineHeight: 0.9, letterSpacing: -6 }}>

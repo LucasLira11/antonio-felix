@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { DemoBanner } from "@/components/layout/demo-banner";
 import { SkipLink } from "@/components/layout/skip-link";
+import { WhatsappFloat } from "@/components/layout/whatsapp-float";
 import { contact, instagramUrl, site } from "@/content/site";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -35,7 +36,7 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${site.name} — ${site.discipline}`,
+    default: `${site.name} — ${site.discipline} em ${site.place}`,
     template: `%s — ${site.name}`,
   },
   description: site.description,
@@ -46,12 +47,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: site.locale,
     siteName: site.name,
-    title: `${site.name} — ${site.discipline}`,
+    title: `${site.name} — ${site.discipline} em ${site.place}`,
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.discipline}`,
+    title: `${site.name} — ${site.discipline} em ${site.place}`,
     description: site.description,
   },
   robots: site.demoMode
@@ -74,7 +75,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     url: siteUrl,
     ...(contact.email && { email: contact.email }),
     ...(contact.whatsapp && { telephone: `+${contact.whatsapp}` }),
-    ...(contact.location && { areaServed: contact.location }),
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Rio de Janeiro",
+      addressRegion: "RJ",
+      addressCountry: "BR",
+      ...(contact.address ? { streetAddress: contact.address } : {}),
+    },
+    areaServed: site.serviceArea,
+    knowsAbout: ["Reforma", "Ampliação", "Projeto residencial", "Legalização de imóveis"],
     ...(instagramUrl() && { sameAs: [instagramUrl()] }),
   };
 
@@ -98,6 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <WhatsappFloat />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

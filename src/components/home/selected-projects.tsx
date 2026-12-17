@@ -20,7 +20,7 @@ export function SelectedProjects() {
       <div className="shell">
         <div className="flex items-end justify-between gap-6 border-b border-ink pb-4">
           <div>
-            <SectionLabel index="02" className="mb-3">Seleção</SectionLabel>
+            <SectionLabel index="03" className="mb-3">Trabalhos</SectionLabel>
             <h2 id="selected-title" className="display-lg">Projetos</h2>
           </div>
           <Link href="/projetos" className="group annot-lg flex items-center gap-3 pb-2">

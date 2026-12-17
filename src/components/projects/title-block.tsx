@@ -23,7 +23,7 @@ export function TitleBlock({ project, number, total }: { project: Project; numbe
           <p className="display mt-2 text-[1.75rem] leading-none">{project.title}</p>
         </div>
         <div className="flex flex-col justify-between border-l border-ink p-4 text-right">
-          <p className="annot text-graphite">Folha</p>
+          <p className="annot text-graphite">Nº</p>
           <p className="annot-lg text-redline">
             {number.replace("P—", "")}/{String(total).padStart(2, "0")}
           </p>

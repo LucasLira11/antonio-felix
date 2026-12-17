@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { home } from "@/content/home";
+import { rich } from "@/lib/rich";
 import { Provisional, SectionLabel } from "@/components/ui/annotations";
 import { ArrowRight } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
@@ -11,9 +12,9 @@ export function Principles() {
       <div className="shell section-y">
         <div className="grid-12 gap-y-10">
           <div className="col-span-12 md:col-span-4">
-            <SectionLabel index="03" tone="dark">{home.principles.label}</SectionLabel>
+            <SectionLabel index="04" tone="dark">{home.principles.label}</SectionLabel>
             <h2 id="principles-title" className="display-lg mt-6">
-              Como o <em className="italic">projeto</em> é pensado
+              {rich(home.principles.title, "italic")}
             </h2>
             {home.principles.provisional && (
               <div className="mt-6">
@@ -21,7 +22,7 @@ export function Principles() {
               </div>
             )}
             <Link href="/sobre" className="group annot-lg mt-10 flex w-fit items-center gap-3">
-              <span className="link-draw">Sobre Antônio Félix</span>
+              <span className="link-draw">Conheça o Antônio</span>
               <ArrowRight className="arrow" />
             </Link>
           </div>

@@ -108,7 +108,7 @@ export function ProjectGallery({ images, title }: { images: ProjectImage[]; titl
           </button>
         </Reveal>
         <figcaption className="annot mt-3 flex gap-3 text-graphite">
-          <span className="text-redline">Fig. {pad(i + 2)}</span>
+          <span className="text-redline">Foto {pad(i + 2)}</span>
           {img.caption && <span>{img.caption}</span>}
         </figcaption>
       </figure>

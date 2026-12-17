@@ -13,14 +13,18 @@ export const site = {
   name: "Antônio Félix",
   /** Forma curta usada no monograma e em espaços reduzidos. */
   monogram: "AF",
-  /** Área de atuação exibida junto ao nome. */
-  discipline: "Arquitetura",
+  /** Profissão exibida junto ao nome. */
+  discipline: "Arquiteto",
+  /** Bairro / cidade — aparece em títulos, rodapé e busca do Google. */
+  place: "Bangu, Rio de Janeiro",
+  /** Região atendida (texto livre). */
+  serviceArea: "Bangu e região",
   /**
-   * Descrição curta para SEO e Open Graph.
+   * Descrição curta para o Google e para quando o link é compartilhado.
    * PROVISÓRIO — revisar com o profissional.
    */
   description:
-    "Antônio Félix — arquitetura. Portfólio de projetos, apresentação profissional e contato.",
+    "Antônio Félix, arquiteto em Bangu, Rio de Janeiro. Projeto de reforma e ampliação, casa nova e legalização do imóvel na prefeitura.",
   locale: "pt_BR",
   /**
    * Modo de demonstração.
@@ -35,15 +39,15 @@ export const site = {
 
 export const contact = {
   /** Número completo com DDI e DDD, apenas dígitos. Ex.: "5511999999999" */
-  whatsapp: null as string | null,
+  whatsapp: "5522997793222" as string | null,
   /** Mensagem inicial sugerida ao abrir o WhatsApp. */
-  whatsappMessage: "Olá, Antônio. Vi seu site e gostaria de conversar sobre um projeto.",
+  whatsappMessage: "Olá, Antônio! Vi seu site e queria conversar sobre uma obra.",
   /** Ex.: "contato@antoniofelix.com.br" */
   email: null as string | null,
   /** Apenas o usuário, sem @. Ex.: "antoniofelix.arq" */
-  instagram: null as string | null,
-  /** Cidade / região de atuação. Ex.: "São Paulo, SP" */
-  location: null as string | null,
+  instagram: "arq.antoniof" as string | null,
+  /** Cidade / região de atuação. */
+  location: "Bangu, Rio de Janeiro — RJ" as string | null,
   /** Endereço completo, caso queira exibi-lo. */
   address: null as string | null,
   /** Registro profissional (CAU), caso queira exibi-lo. */

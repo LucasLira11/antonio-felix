@@ -5,15 +5,17 @@ import { SelectedProjects } from "@/components/home/selected-projects";
 import { Principles } from "@/components/home/principles";
 import { ServicesTeaser } from "@/components/home/services-teaser";
 import { Closing } from "@/components/home/closing";
+import { Faq } from "@/components/home/faq";
 
 export default function HomePage() {
   return (
     <Page>
       <Hero />
       <Intro />
+      <ServicesTeaser />
       <SelectedProjects />
       <Principles />
-      <ServicesTeaser />
+      <Faq />
       <Closing />
     </Page>
   );

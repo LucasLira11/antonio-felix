@@ -23,14 +23,14 @@ export const about = {
 
   intro: {
     provisional: true,
-    lead: "Espaço reservado para uma frase de apresentação de Antônio Félix — quem é, como pensa a arquitetura e o que orienta o seu trabalho.",
+    lead: "Arquiteto em Bangu, Rio de Janeiro. Aqui entra uma frase do próprio Antônio sobre quem ele é e como trabalha.",
   },
 
   trajectory: {
     provisional: true,
     paragraphs: [
-      "Texto provisório. Aqui entra a trajetória profissional: como começou na arquitetura, os lugares por onde passou, os projetos e pessoas que marcaram a formação do seu olhar.",
-      "Texto provisório. Um segundo parágrafo pode tratar do momento atual do escritório, da escala dos trabalhos e do tipo de cliente com quem costuma colaborar.",
+      "Texto provisório. Aqui entra a história do Antônio: como chegou à arquitetura, a ligação com Bangu e com a região, e o que aprendeu nas obras por onde passou.",
+      "Texto provisório. Um segundo parágrafo pode falar do dia a dia do trabalho: o tipo de obra que mais faz, como atende as famílias e o que mais gosta de resolver.",
     ],
   },
 
@@ -54,14 +54,15 @@ export const about = {
   philosophy: {
     provisional: true,
     quote:
-      "Espaço para a filosofia de trabalho, em uma ou duas frases escritas pelo próprio profissional.",
+      "Espaço para uma frase do Antônio sobre o jeito dele de trabalhar — escrita com as palavras dele.",
     paragraphs: [
-      "Texto provisório para desenvolver a filosofia: a relação com o lugar, a escolha dos materiais, o papel da luz, o diálogo com quem vai habitar o espaço.",
+      "Texto provisório: como é atender cada família, ouvir o que ela precisa, respeitar o orçamento e acompanhar até a casa ficar pronta e regularizada.",
     ],
   },
 
+  /** Confirmados: são os serviços oferecidos. */
   specialties: {
-    provisional: true,
-    items: ["Especialidade a confirmar", "Especialidade a confirmar", "Especialidade a confirmar"],
+    provisional: false,
+    items: ["Reforma e ampliação", "Projeto de casa nova", "Legalização na prefeitura"],
   },
 };

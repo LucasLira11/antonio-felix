@@ -85,7 +85,7 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
           </div>
           <figcaption className="shell annot mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-graphite">
             <span>
-              <span className="text-redline">Fig. 01</span> {project.cover.caption ?? project.title}
+              <span className="text-redline">Foto 01</span> {project.cover.caption ?? project.title}
             </span>
             {project.cover.credit && (
               <span>
@@ -99,8 +99,8 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
         <section aria-labelledby="concept-title" className="shell section-y">
           <div className="grid-12 gap-y-14">
             <div className="col-span-12 lg:col-span-7">
-              <SectionLabel index="A">Conceito</SectionLabel>
-              <h2 id="concept-title" className="sr-only">Conceito</h2>
+              <SectionLabel index="A">A ideia</SectionLabel>
+              <h2 id="concept-title" className="sr-only">A ideia do projeto</h2>
               <Reveal>
                 <p className="lede mt-8 text-[clamp(1.5rem,2.6vw,2.375rem)] leading-[1.15]">{project.concept[0]}</p>
               </Reveal>
@@ -110,8 +110,8 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
                 </Reveal>
               ))}
             </div>
-            <aside aria-label="Ficha técnica" className="col-span-12 md:col-span-8 lg:col-span-4 lg:col-start-9">
-              <p className="annot mb-4 text-graphite">Ficha técnica</p>
+            <aside aria-label="Ficha do projeto" className="col-span-12 md:col-span-8 lg:col-span-4 lg:col-start-9">
+              <p className="annot mb-4 text-graphite">Ficha do projeto</p>
               <TitleBlock project={project} number={number} total={projects.length} />
             </aside>
           </div>
@@ -121,9 +121,9 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
         {project.gallery.length > 0 && (
           <section aria-labelledby="gallery-title" className="shell pb-[var(--section)]">
             <div className="mb-12 flex items-end justify-between border-b border-ink pb-4">
-              <h2 id="gallery-title" className="display-md">Imagens</h2>
+              <h2 id="gallery-title" className="display-md">Fotos</h2>
               <p className="annot text-graphite">
-                {String(project.gallery.length).padStart(2, "0")} figuras
+                {String(project.gallery.length).padStart(2, "0")} fotos
                 {project.demo && " · ilustrativas"}
               </p>
             </div>
@@ -135,7 +135,7 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
         <section aria-labelledby="description-title" className="shell pb-[var(--section)]">
           <div className="grid-12 gap-y-8">
             <div className="col-span-12 md:col-span-3">
-              <SectionLabel index="B">Descrição</SectionLabel>
+              <SectionLabel index="B">O projeto</SectionLabel>
               <h2 id="description-title" className="sr-only">Descrição</h2>
             </div>
             <div className="col-span-12 md:col-span-8 md:col-start-5 md:columns-2 md:gap-[var(--gutter)]">

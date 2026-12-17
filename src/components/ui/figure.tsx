@@ -9,7 +9,7 @@ type Props = {
   ratio?: string | null;
   sizes: string;
   priority?: boolean;
-  /** Legenda curta, exibida como "Fig. 03 — legenda". */
+  /** Legenda curta, exibida como "Foto 03 — legenda". */
   caption?: React.ReactNode;
   fig?: string;
   zoom?: boolean;
@@ -56,7 +56,7 @@ export function Figure({
       {reveal && !priority ? <Reveal variant="image">{frame}</Reveal> : frame}
       {(caption || fig) && (
         <figcaption className="annot mt-3 flex gap-3 text-graphite">
-          {fig && <span className="text-redline">Fig. {fig}</span>}
+          {fig && <span className="text-redline">Foto {fig}</span>}
           {caption && <span>{caption}</span>}
         </figcaption>
       )}

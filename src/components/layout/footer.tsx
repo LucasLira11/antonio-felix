@@ -19,7 +19,7 @@ export function Footer() {
     { label: "WhatsApp", value: whatsappLabel(), href: whatsappUrl() },
     { label: "E-mail", value: contact.email, href: emailUrl() },
     { label: "Instagram", value: contact.instagram ? `@${contact.instagram}` : null, href: instagramUrl() },
-  ];
+  ].filter((c) => c.value);
 
   return (
     <footer className="on-dark bg-ink text-paper" aria-labelledby="footer-title">
@@ -29,7 +29,7 @@ export function Footer() {
         </h2>
 
         <div className="grid grid-cols-2 border-l border-t border-paper/20 md:grid-cols-12">
-          <Cell title="Escritório" className="col-span-2 md:col-span-4">
+          <Cell title="Arquiteto" className="col-span-2 md:col-span-4">
             <p className="text-lg leading-snug">
               {site.name}
               <br />
@@ -63,7 +63,7 @@ export function Footer() {
             </ul>
           </Cell>
 
-          <Cell title="Índice" className="col-span-1 md:col-span-2">
+          <Cell title="Páginas" className="col-span-1 md:col-span-2">
             <ul className="space-y-1.5">
               {navigation.map((n) => (
                 <li key={n.href}>
@@ -76,21 +76,9 @@ export function Footer() {
             </ul>
           </Cell>
 
-          <Cell title="Folha" className="col-span-1 md:col-span-2">
-            <dl className="annot space-y-1.5 text-fog">
-              <div className="flex justify-between gap-2">
-                <dt>Escala</dt>
-                <dd className="text-paper">Variável</dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt>Data</dt>
-                <dd className="text-paper">{site.year}</dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt>Rev.</dt>
-                <dd className="text-paper">{site.demoMode ? "Demo" : "01"}</dd>
-              </div>
-            </dl>
+          <Cell title="Atendimento" className="col-span-1 md:col-span-2">
+            <p className="text-paper">{site.serviceArea}</p>
+            <p className="annot mt-3 text-fog">Visita e orçamento combinados pelo WhatsApp</p>
           </Cell>
 
           <Cell title="Notas" className="col-span-2 md:col-span-12">
