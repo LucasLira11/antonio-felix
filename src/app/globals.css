@@ -49,7 +49,7 @@
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: 1.0625rem;
     line-height: 1.6;
     font-feature-settings: "ss01", "kern";
     overflow-x: clip;
@@ -101,7 +101,7 @@
 /* Anotação técnica — a "voz" do desenho */
 @utility annot {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -110,7 +110,7 @@
 
 @utility annot-lg {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.5;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -134,7 +134,7 @@
 @utility display-xl {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(3.25rem, 9vw, 9.5rem);
+  font-size: clamp(2.75rem, 6.5vw, 6.5rem);
   line-height: 0.9;
   letter-spacing: -0.03em;
 }
@@ -142,15 +142,15 @@
 @utility display-lg {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.5rem, 5.6vw, 5.75rem);
-  line-height: 0.95;
+  font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+  line-height: 1.04;
   letter-spacing: -0.025em;
 }
 
 @utility display-md {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(1.875rem, 3.4vw, 3.25rem);
+  font-size: clamp(1.75rem, 2.8vw, 2.625rem);
   line-height: 1.02;
   letter-spacing: -0.015em;
 }
@@ -262,10 +262,10 @@
   gap: 0.875rem;
   padding: 1.05rem 1.5rem 1rem;
   border: 1px solid currentColor;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
   isolation: isolate;
   overflow: hidden;
   transition: color 0.45s var(--ease-arch);
@@ -294,6 +294,19 @@
 .btn[disabled] {
   opacity: 0.5;
   cursor: progress;
+}
+/* Botão principal: fundo escuro, vira vermelho no hover */
+.btn-solid {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn-solid::before {
+  background: var(--color-redline);
+}
+.btn-solid:hover,
+.btn-solid:focus-visible {
+  border-color: var(--color-redline);
 }
 .on-dark .btn::before {
   background: var(--color-paper);

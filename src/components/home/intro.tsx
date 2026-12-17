@@ -1,19 +1,45 @@
 import { home } from "@/content/home";
-import { rich } from "@/lib/rich";
 import { Provisional, SectionLabel } from "@/components/ui/annotations";
+import { Check, Cross } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
 
+/** Por que ter um projeto — comparação direta "sem projeto × com projeto". */
 export function Intro() {
+  const { why } = home;
   return (
-    <section aria-labelledby="intro-title" className="shell pb-[var(--section)]">
-      <div className="grid-12 gap-y-8">
-        <div className="col-span-12 md:col-span-3">
-          <SectionLabel index="01">{home.intro.label}</SectionLabel>
-          {home.intro.provisional && <Provisional className="mt-4" />}
-        </div>
-        <Reveal className="col-span-12 md:col-span-9 lg:col-span-8">
-          <h2 id="intro-title" className="sr-only">{home.intro.label}</h2>
-          <p className="lede text-[clamp(1.75rem,3.6vw,3.5rem)] leading-[1.1]">{rich(home.intro.text)}</p>
+    <section aria-labelledby="why-title" className="shell pb-[var(--section)]">
+      <SectionLabel>{why.label}</SectionLabel>
+      <h2 id="why-title" className="display-md mt-4 max-w-[22ch]">{why.title}</h2>
+      {why.provisional && <Provisional className="mt-4" />}
+
+      <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <Reveal className="border border-ink/20 p-6 md:p-8">
+          <h3 className="flex items-center gap-2 text-xl font-medium">
+            <Cross className="h-5 w-5 text-graphite" />
+            {why.without.title}
+          </h3>
+          <ul className="mt-5 space-y-3 text-graphite">
+            {why.without.items.map((item) => (
+              <li key={item} className="flex gap-3">
+                <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-current" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal delay={100} className="border border-ink bg-ink p-6 text-paper md:p-8">
+          <h3 className="flex items-center gap-2 text-xl font-medium">
+            <Check className="h-5 w-5 text-redline-lt" />
+            {why.with.title}
+          </h3>
+          <ul className="mt-5 space-y-3">
+            {why.with.items.map((item) => (
+              <li key={item} className="flex gap-3">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-redline-lt" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </section>

@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Page } from "@/components/layout/page";
+import { Drawing } from "@/components/drawings/drawings";
 import { ProjectGallery } from "@/components/projects/project-gallery";
-import { TitleBlock } from "@/components/projects/title-block";
-import { LevelLine, Provisional, SectionLabel } from "@/components/ui/annotations";
-import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
+import { SectionLabel } from "@/components/ui/annotations";
+import { ArrowLeft, ArrowRight, Check } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
-import { creditLabel, getAdjacentProjects, getProject, projectNumber, projects } from "@/content/projects";
-import { site } from "@/content/site";
+import { getAdjacentProjects, getProject, projects } from "@/content/projects";
+import { site, whatsappUrl } from "@/content/site";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -20,7 +19,8 @@ export async function generateMetadata({ params }: PageProps<"/projetos/[slug]">
   const project = getProject(slug);
   if (!project) return {};
   const title = project.title;
-  const description = `${project.summary} ${project.category} · ${project.location} · ${project.year}.`;
+  const description = `${project.summary} ${project.service} — ${site.name}, ${site.discipline.toLowerCase()} em ${site.place}.`;
+  const image = project.photos[0];
   return {
     title,
     description,
@@ -30,9 +30,8 @@ export async function generateMetadata({ params }: PageProps<"/projetos/[slug]">
       title: `${title} — ${site.name}`,
       description,
       url: `/projetos/${project.slug}`,
-      images: [{ url: project.cover.src, alt: project.cover.alt }],
+      ...(image && { images: [{ url: image.src, alt: image.alt }] }),
     },
-    twitter: { card: "summary_large_image", title: `${title} — ${site.name}`, description, images: [project.cover.src] },
   };
 }
 
@@ -41,142 +40,162 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
   const project = getProject(slug);
   if (!project) notFound();
 
-  const number = projectNumber(project.slug);
   const { next, prev } = getAdjacentProjects(project.slug);
+  const wa = whatsappUrl(`Olá, Antônio! Vi o exemplo "${project.title}" no site e tenho um caso parecido.`);
 
   return (
     <Page>
       <article aria-labelledby="project-title">
-        {/* Cabeçalho */}
         <header className="shell pt-10 md:pt-16">
-          <nav aria-label="Navegação estrutural" className="annot flex flex-wrap items-center gap-3 text-graphite">
+          <nav aria-label="Navegação estrutural" className="flex flex-wrap items-center gap-3 text-sm text-graphite">
             <Link href="/projetos" className="group inline-flex items-center gap-2">
               <ArrowLeft className="h-2.5 w-4 transition-transform duration-500 group-hover:-translate-x-1" />
               <span className="link-draw">Projetos</span>
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="text-redline" aria-current="page">{number}</span>
-            {project.demo && <Provisional label="Projeto demonstrativo · conteúdo fictício" className="ml-auto" />}
+            <span aria-current="page">{project.title}</span>
           </nav>
 
-          <div className="grid-12 mt-10 items-end gap-y-6 md:mt-16">
-            <h1 id="project-title" className="display-xl col-span-12 lg:col-span-9">
-              {project.title}
-            </h1>
-            <p className="lede col-span-12 text-[clamp(1.125rem,1.6vw,1.5rem)] text-graphite lg:col-span-3 lg:pb-3">
-              {project.subtitle}
+          <SectionLabel className="mt-10">{project.service}</SectionLabel>
+          <h1 id="project-title" className="display-lg mt-4 max-w-[18ch]">
+            {project.title}
+          </h1>
+          <p className="body-lg mt-6 max-w-[56ch] text-graphite">{project.summary}</p>
+          {project.demo && (
+            <p className="mt-5 max-w-[60ch] border-l-2 border-redline pl-4 text-sm text-graphite">
+              <strong className="font-medium text-ink">Exemplo ilustrativo</strong> de um tipo de trabalho que o
+              Antônio faz. Não é uma obra real; os desenhos são esquemáticos.
             </p>
-          </div>
-          <LevelLine className="mt-8" />
+          )}
         </header>
 
-        {/* Capa */}
-        <figure className="mt-10 md:mt-14">
-          <div className="hero-photo relative aspect-[4/5] overflow-hidden bg-paper-deep sm:aspect-[16/10] lg:aspect-[21/10]">
-            <Image
-              src={project.cover.src}
-              alt={project.cover.alt}
-              fill
-              priority
-              quality={80}
-              sizes="100vw"
-              className="object-cover"
-            />
+        {/* Antes e depois */}
+        <section aria-labelledby="compare-title" className="shell mt-12">
+          <h2 id="compare-title" className="sr-only">Antes e depois</h2>
+          <div className="grid gap-6 md:grid-cols-2">
+            {[
+              { label: "Antes", ...project.before },
+              { label: "Depois", ...project.after },
+            ].map((d) => (
+              <figure key={d.label}>
+                <div className="border border-ink/25 p-4 md:p-6">
+                  <p className={d.label === "Depois" ? "annot-lg text-redline" : "annot-lg text-graphite"}>{d.label}</p>
+                  <Drawing name={d.drawing} title={d.caption} className="mt-3" />
+                </div>
+                <figcaption className="mt-3 text-sm text-graphite">{d.caption}</figcaption>
+              </figure>
+            ))}
           </div>
-          <figcaption className="shell annot mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-graphite">
-            <span>
-              <span className="text-redline">Foto 01</span> {project.cover.caption ?? project.title}
-            </span>
-            {project.cover.credit && (
-              <span>
-                Imagem ilustrativa · {creditLabel(project.cover.credit)}
-              </span>
-            )}
-          </figcaption>
-        </figure>
+        </section>
 
-        {/* Conceito + ficha técnica */}
-        <section aria-labelledby="concept-title" className="shell section-y">
-          <div className="grid-12 gap-y-14">
+        {/* O pedido + ficha */}
+        <section aria-labelledby="request-title" className="shell section-y">
+          <div className="grid-12 gap-y-10">
             <div className="col-span-12 lg:col-span-7">
-              <SectionLabel index="A">A ideia</SectionLabel>
-              <h2 id="concept-title" className="sr-only">A ideia do projeto</h2>
-              <Reveal>
-                <p className="lede mt-8 text-[clamp(1.5rem,2.6vw,2.375rem)] leading-[1.15]">{project.concept[0]}</p>
-              </Reveal>
-              {project.concept.slice(1).map((para, i) => (
-                <Reveal key={i} delay={100}>
-                  <p className="body-lg mt-6 max-w-[60ch] text-graphite">{para}</p>
-                </Reveal>
-              ))}
+              <SectionLabel>1. O pedido</SectionLabel>
+              <h2 id="request-title" className="display-md mt-4">O que a família queria</h2>
+              <p className="body-lg mt-6 max-w-[60ch]">{project.request}</p>
             </div>
-            <aside aria-label="Ficha do projeto" className="col-span-12 md:col-span-8 lg:col-span-4 lg:col-start-9">
-              <p className="annot mb-4 text-graphite">Ficha do projeto</p>
-              <TitleBlock project={project} number={number} total={projects.length} />
+            <aside aria-label="Resumo do projeto" className="col-span-12 md:col-span-8 lg:col-span-4 lg:col-start-9">
+              <dl className="border border-ink">
+                {project.specs.map((s) => (
+                  <div key={s.label} className="flex justify-between gap-4 border-b border-ink/15 px-5 py-3.5 last:border-b-0">
+                    <dt className="text-graphite">{s.label}</dt>
+                    <dd className="text-right font-medium">{s.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </aside>
           </div>
         </section>
 
-        {/* Galeria */}
-        {project.gallery.length > 0 && (
+        {/* Problemas e solução */}
+        <section aria-label="O que precisava resolver e o que o projeto fez" className="shell pb-[var(--section)]">
+          <div className="grid gap-6 md:grid-cols-2">
+            <Reveal className="border border-ink/20 p-6 md:p-8">
+              <SectionLabel>2. O desafio</SectionLabel>
+              <h2 className="mt-3 text-2xl font-medium">O que precisava resolver</h2>
+              <ol className="mt-6 space-y-4">
+                {project.problems.map((item, i) => (
+                  <li key={item} className="flex gap-4">
+                    <span className="display w-6 shrink-0 text-2xl leading-none text-redline">{i + 1}</span>
+                    <span className="text-graphite">{item}</span>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+            <Reveal delay={100} className="on-dark border border-ink bg-ink p-6 text-paper md:p-8">
+              <SectionLabel tone="dark">3. A solução</SectionLabel>
+              <h2 className="mt-3 text-2xl font-medium">O que o projeto fez</h2>
+              <ul className="mt-6 space-y-4">
+                {project.solution.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-redline-lt" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+
+          <div className="mt-6 border border-ink/20 p-6 md:p-8">
+            <SectionLabel>4. A entrega</SectionLabel>
+            <h2 className="mt-3 text-2xl font-medium">O que a família recebeu</h2>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {project.deliverables.map((d) => (
+                <li key={d} className="border border-ink/25 bg-paper-deep/60 px-3.5 py-2 text-[0.95rem]">
+                  {d}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Fotos reais, quando houver */}
+        {project.photos.length > 0 && (
           <section aria-labelledby="gallery-title" className="shell pb-[var(--section)]">
-            <div className="mb-12 flex items-end justify-between border-b border-ink pb-4">
-              <h2 id="gallery-title" className="display-md">Fotos</h2>
-              <p className="annot text-graphite">
-                {String(project.gallery.length).padStart(2, "0")} fotos
-                {project.demo && " · ilustrativas"}
-              </p>
-            </div>
-            <ProjectGallery images={project.gallery} title={project.title} />
+            <h2 id="gallery-title" className="display-md mb-10 border-b border-ink pb-4">Fotos da obra</h2>
+            <ProjectGallery images={project.photos} title={project.title} />
           </section>
         )}
 
-        {/* Descrição */}
-        <section aria-labelledby="description-title" className="shell pb-[var(--section)]">
-          <div className="grid-12 gap-y-8">
-            <div className="col-span-12 md:col-span-3">
-              <SectionLabel index="B">O projeto</SectionLabel>
-              <h2 id="description-title" className="sr-only">Descrição</h2>
+        {/* Chamada */}
+        <section aria-labelledby="cta-title" className="shell pb-[var(--section)]">
+          <div className="flex flex-col items-start justify-between gap-6 bg-paper-deep p-6 md:flex-row md:items-center md:p-10">
+            <div>
+              <h2 id="cta-title" className="text-2xl font-medium">Tem um caso parecido?</h2>
+              <p className="mt-2 max-w-[48ch] text-graphite">Conta como está a sua casa. O Antônio responde e vocês combinam uma visita.</p>
             </div>
-            <div className="col-span-12 md:col-span-8 md:col-start-5 md:columns-2 md:gap-[var(--gutter)]">
-              {project.description.map((para, i) => (
-                <p key={i} className="mb-5 break-inside-avoid text-graphite first:text-ink">
-                  {para}
-                </p>
-              ))}
-            </div>
+            {wa ? (
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-solid group shrink-0">
+                Chamar no WhatsApp
+                <ArrowRight className="arrow" />
+              </a>
+            ) : (
+              <Link href="/contato" className="btn btn-solid group shrink-0">
+                Entrar em contato
+                <ArrowRight className="arrow" />
+              </Link>
+            )}
           </div>
         </section>
       </article>
 
-      {/* Próximo projeto */}
       <nav aria-label="Outros projetos" className="border-t border-ink">
-        <Link href={`/projetos/${next.slug}`} className="group block">
-          <div className="shell grid-12 items-center gap-y-6 py-12 md:py-16">
-            <div className="col-span-12 md:col-span-6">
-              <p className="annot text-graphite">
-                Próximo projeto · <span className="text-redline">{projectNumber(next.slug)}</span>
-              </p>
-              <p className="display-xl mt-4">
-                <span className="link-draw">{next.title}</span>
-              </p>
-              <p className="annot mt-5 flex items-center gap-3 text-graphite">
-                {next.category} · {next.location} · {next.year}
-                <ArrowRight className="arrow text-ink" />
-              </p>
-            </div>
-            <div className="img-zoom relative col-span-12 aspect-[16/9] overflow-hidden bg-paper-deep md:col-span-5 md:col-start-8">
-              <Image src={next.cover.src} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" quality={70} className="object-cover" />
-            </div>
-          </div>
-        </Link>
-        <div className="shell annot flex justify-between border-t border-ink/15 py-5 text-graphite">
-          <Link href={`/projetos/${prev.slug}`} className="group inline-flex items-center gap-3">
-            <ArrowLeft className="transition-transform duration-500 group-hover:-translate-x-1" />
-            <span className="link-draw">{prev.title}</span>
+        <div className="shell grid gap-4 py-8 sm:grid-cols-2">
+          <Link href={`/projetos/${prev.slug}`} className="group flex items-center gap-3">
+            <ArrowLeft className="shrink-0 transition-transform duration-500 group-hover:-translate-x-1" />
+            <span>
+              <span className="block text-sm text-graphite">Anterior</span>
+              <span className="link-draw font-medium">{prev.title}</span>
+            </span>
           </Link>
-          <Link href="/projetos" className="link-draw">
-            Todos os projetos
+          <Link href={`/projetos/${next.slug}`} className="group flex items-center justify-end gap-3 text-right">
+            <span>
+              <span className="block text-sm text-graphite">Próximo</span>
+              <span className="link-draw font-medium">{next.title}</span>
+            </span>
+            <ArrowRight className="arrow shrink-0" />
           </Link>
         </div>
       </nav>

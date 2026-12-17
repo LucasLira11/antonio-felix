@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${base}/projetos/${p.slug}`,
     changeFrequency: "yearly" as const,
     priority: 0.7,
-    images: [`${base}${p.cover.src}`],
+    ...(p.photos.length > 0 && { images: p.photos.map((ph) => `${base}${ph.src}`) }),
   }));
   return [...pages, ...projectPages];
 }

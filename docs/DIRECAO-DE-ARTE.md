@@ -47,7 +47,7 @@ Escala fluida (via `clamp`), com contraste extremo entre o display (até ~15rem)
 - Enquadramentos frontais e ortogonais, horizonte nivelado, poucas pessoas.
 - Tratamento uniforme aplicado a todas as imagens (leve redução de saturação), para que fotografias de origens diferentes pareçam um único ensaio.
 - Formatos grandes; legendas numeradas como figuras (“Fig. 03”).
-- **Todas as imagens atuais são ilustrativas**, de bancos de imagem com licença livre, identificadas no site e listadas em `/creditos`. Devem ser substituídas pelas fotografias reais das obras.
+- **Os projetos atuais são exemplos ilustrativos**, explicados com desenhos esquemáticos de antes e depois (traço preto = existente, vermelho = o que muda). Devem ser substituídos por obras reais, com fotos.
 
 ## Navegação
 

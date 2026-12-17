@@ -8,7 +8,6 @@ import {
   whatsappLabel,
   whatsappUrl,
 } from "@/content/site";
-import { ArrowOut } from "@/components/ui/icons";
 
 /**
  * Rodapé no formato de CARIMBO de prancha técnica:
@@ -85,13 +84,9 @@ export function Footer() {
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <p className="max-w-2xl text-sm text-fog">
                 {site.demoMode
-                  ? "Versão de demonstração. Projetos, textos e imagens são provisórios e ilustrativos; as fotografias pertencem a seus autores."
+                  ? "Versão de demonstração. Textos provisórios; os projetos são exemplos ilustrativos com desenhos esquemáticos, não obras reais."
                   : `© ${site.year} ${site.name}. Todos os direitos reservados.`}
               </p>
-              <Link href="/creditos" className="group annot-lg inline-flex items-center gap-2 text-paper">
-                <span className="link-draw">Créditos das imagens</span>
-                <ArrowOut className="arrow" />
-              </Link>
             </div>
           </Cell>
         </div>

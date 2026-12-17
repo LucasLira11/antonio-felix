@@ -5,53 +5,52 @@
  * reformar, ampliar, construir ou legalizar a casa.
  *
  * PROVISÓRIOS — revise com o Antônio antes de publicar.
- * Trechos entre *asteriscos* aparecem em itálico.
  */
 
 export const home = {
   hero: {
     provisional: true,
-    /** Apresentação curta ao lado da imagem principal. */
+    title: "Arquiteto em Bangu para reformar, ampliar, construir e legalizar a sua casa.",
+    /** Explicação logo abaixo do título. */
     statement:
-      "Arquiteto em Bangu. Projeto para você reformar, ampliar ou construir a sua casa do jeito certo — e regularizar tudo na prefeitura.",
-    /** Projeto cuja capa aparece na primeira tela (slug em projects.ts). */
-    featuredProject: "casa-eucalipto",
+      "Antes de quebrar parede ou comprar material, você tem um projeto: sabe o que vai ser feito, quanto vai gastar e fica com tudo certo na prefeitura.",
+    /** Pontos rápidos logo abaixo do botão. */
+    points: ["Visita para medir a casa ou o terreno", "Projeto explicado em linguagem simples", "Atendimento em Bangu e região"],
   },
 
-  intro: {
+  /** Comparação "sem projeto × com projeto". */
+  why: {
     provisional: true,
     label: "Por que ter um projeto",
-    text: "Obra sem projeto costuma sair *mais cara*: material sobrando, parede que vira e mexe precisa ser refeita, cômodo que fica escuro e abafado. Com o projeto, você sabe *o que vai fazer* e quanto vai gastar antes de comprar o primeiro saco de cimento.",
+    title: "Obra sem projeto costuma sair mais cara",
+    without: {
+      title: "Sem projeto",
+      items: [
+        "Material comprado a mais (ou faltando no meio da obra)",
+        "Parede que precisa ser desfeita e refeita",
+        "Cômodo escuro, quente ou sem ventilação",
+        "Casa sem documentação, difícil de vender ou financiar",
+      ],
+    },
+    with: {
+      title: "Com projeto",
+      items: [
+        "Você sabe o que vai fazer e quanto vai gastar antes de começar",
+        "Pedreiro trabalha com desenho e medida certa",
+        "Casa ventilada, clara e com espaço bem aproveitado",
+        "Tudo regularizado na prefeitura",
+      ],
+    },
   },
 
-  /** Slugs dos projetos exibidos em destaque na página inicial (ordem importa). */
-  selectedProjects: ["casa-muro", "apartamento-vao-livre", "casa-cedro"],
-
-  principles: {
-    provisional: true,
-    label: "Vantagens",
-    title: "O que muda com *arquiteto*",
-    items: [
-      {
-        title: "Economia",
-        text: "Tudo planejado antes: menos desperdício de material, menos retrabalho e uma lista clara do que comprar em cada etapa.",
-      },
-      {
-        title: "Casa melhor de morar",
-        text: "Cômodos bem distribuídos, ventilação e luz natural pensadas para o calor do Rio — e espaço bem aproveitado em terreno pequeno.",
-      },
-      {
-        title: "Documentação em dia",
-        text: "Projeto aprovado e imóvel regularizado na prefeitura. Casa legalizada vale mais e dá menos dor de cabeça na hora de vender ou financiar.",
-      },
-    ],
-  },
+  /** Slugs dos projetos mostrados na página inicial (ordem importa). */
+  selectedProjects: ["mais-um-andar", "cozinha-aberta", "casa-nova-terreno", "legalizacao-puxadinho"],
 
   /** Dúvidas frequentes. Edite, remova ou adicione perguntas à vontade. */
   faq: {
     provisional: true,
     label: "Dúvidas comuns",
-    title: "Perguntas que *todo mundo* faz",
+    title: "Perguntas que todo mundo faz",
     items: [
       {
         q: "Preciso mesmo de arquiteto para reformar?",
@@ -77,7 +76,7 @@ export const home = {
   },
 
   closing: {
-    title: "Bora conversar sobre\na sua *obra*?",
+    title: "Bora conversar sobre a sua obra?",
     text: "Conta o que você quer fazer — reforma, mais um andar, casa nova ou legalização. A resposta vem pelo canal que você preferir.",
   },
 };

@@ -50,3 +50,19 @@ export function LevelTriangle({ className }: IconProps) {
     </svg>
   );
 }
+
+export function Check({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+export function Cross({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}

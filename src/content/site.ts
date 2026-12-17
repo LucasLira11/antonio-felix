@@ -63,9 +63,9 @@ export const navigation = [
 
 /* ---------- utilidades derivadas (não editar) ---------- */
 
-export function whatsappUrl(): string | null {
+export function whatsappUrl(message: string = contact.whatsappMessage): string | null {
   if (!contact.whatsapp) return null;
-  const text = encodeURIComponent(contact.whatsappMessage);
+  const text = encodeURIComponent(message);
   return `https://wa.me/${contact.whatsapp}?text=${text}`;
 }
 

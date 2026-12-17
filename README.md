@@ -37,13 +37,13 @@ src/
   app/                    rotas (App Router)
     page.tsx              página inicial
     projetos/             listagem e página de cada projeto ([slug])
-    sobre/ servicos/ contato/ creditos/
+    sobre/ servicos/ contato/
     api/contato/          envio do formulário (Resend)
     opengraph-image.tsx   imagem de compartilhamento gerada no build
     sitemap.ts robots.ts manifest.ts icon.svg apple-icon.tsx
   content/                ← TODO O CONTEÚDO EDITÁVEL
     site.ts               nome, contatos, navegação, modo de demonstração
-    projects.ts           projetos (dados, imagens, ficha técnica)
+    projects.ts           projetos (pedido, desafio, solução, entrega, desenhos, fotos)
     home.ts               textos da página inicial
     about.ts              página "Sobre"
     services.ts           serviços e etapas do processo
@@ -75,24 +75,27 @@ location: "São Paulo, SP",
 
 ### Adicionar um projeto — `src/content/projects.ts`
 
-1. Coloque as fotos em `public/images/projetos/<slug>/` (ex.: `00.jpg`, `01.jpg`…).
+Cada projeto é explicado em quatro partes — o pedido (`request`), o que
+precisava resolver (`problems`), o que o projeto fez (`solution`) e o que foi
+entregue (`deliverables`) — com um desenho de antes e depois (`before`/`after`,
+desenhos em `src/components/drawings/drawings.tsx`) e, opcionalmente, fotos.
+
+1. Coloque as fotos da obra em `public/images/projetos/<slug>/` (`01.jpg`, `02.jpg`…).
    Opcional: aplique o tratamento padrão para manter a coerência visual:
    ```bash
-   npm run images -- foto-original.jpg public/images/projetos/meu-projeto/00.jpg
+   npm run images -- foto-original.jpg public/images/projetos/meu-projeto/01.jpg
    ```
-2. Copie um objeto da lista `projects`, troque `slug` e preencha os campos.
-   Informe `orientation: "portrait"` ou `"landscape"` em cada imagem — a galeria
-   monta a composição editorial a partir disso.
-3. Use `demo: false` para projetos reais e não informe `credit` em fotos próprias.
+2. Copie um objeto da lista `projects`, troque `slug`, os textos e preencha `photos`.
+   Com fotos, a primeira vira a imagem do cartão no lugar do desenho.
+3. Use `demo: false` para projetos reais.
 
-A listagem, a página do projeto, o filtro por categoria, o sitemap e a
-navegação "próximo projeto" são gerados automaticamente.
+A listagem, o filtro por serviço, a página do projeto, o sitemap e a
+navegação entre projetos são gerados automaticamente.
 
 ### Página inicial, Sobre e Serviços
 
-- `home.ts`: frase de apresentação, projeto da primeira tela (`featuredProject`),
-  projetos em destaque (`selectedProjects`), princípios.
-  Trechos entre `*asteriscos*` viram itálico serifado.
+- `home.ts`: título e texto da primeira tela, comparação "sem projeto × com
+  projeto", projetos em destaque (`selectedProjects`), dúvidas comuns e chamada final.
 - `about.ts`: trajetória, formação, experiência, filosofia, especialidades e
   retrato (`portrait`, em `public/images/sobre/`).
 - `services.ts`: a lista atual é **uma estrutura de exemplo** — mantenha apenas
@@ -143,8 +146,8 @@ mude para `false`.
 
 Checklist antes de divulgar o site:
 
-- [ ] Substituir os projetos demonstrativos por projetos reais (`demo: false`) e
-      apagar as pastas de imagens ilustrativas em `public/images/projetos/`.
+- [ ] Substituir os exemplos ilustrativos por projetos reais (`demo: false`),
+      com fotos da obra.
 - [ ] Preencher contatos em `site.ts`.
 - [ ] Inserir retrato e textos reais em `about.ts` (`provisional: false`).
 - [ ] Confirmar os serviços em `services.ts` (`confirmed: true`).
@@ -170,6 +173,5 @@ O projeto não precisa de configuração especial: a Vercel detecta o Next.js.
 
 ## Créditos e licenças
 
-- Fotografias ilustrativas: [Unsplash](https://unsplash.com) (Licença Unsplash),
-  listadas em `/creditos`. Não retratam obras de Antônio Félix.
+- Desenhos esquemáticos dos exemplos: feitos para o site; não retratam obras reais.
 - Fontes: Instrument Serif, Archivo e IBM Plex Mono — SIL Open Font License.

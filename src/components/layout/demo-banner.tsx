@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { site } from "@/content/site";
 
 /** Aviso discreto e permanente enquanto o site estiver em modo de demonstração. */
@@ -11,12 +10,9 @@ export function DemoBanner() {
         <span className="text-fog">
           <span className="sm:hidden">Conteúdo provisório e ilustrativo.</span>
           <span className="hidden sm:inline">
-            Textos, projetos e imagens são provisórios e ilustrativos — não representam obras de {site.name}.
+            Textos provisórios; os projetos são exemplos ilustrativos, não obras de {site.name}.
           </span>
         </span>
-        <Link href="/creditos" className="link-draw text-paper">
-          Créditos das imagens
-        </Link>
       </p>
     </div>
   );
