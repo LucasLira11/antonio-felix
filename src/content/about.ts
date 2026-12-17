@@ -23,7 +23,7 @@ export const about = {
 
   intro: {
     provisional: true,
-    lead: "Arquiteto em Bangu, Rio de Janeiro. Aqui entra uma frase do próprio Antônio sobre quem ele é e como trabalha.",
+    lead: "Aqui entra uma frase do próprio Antônio sobre quem ele é e como trabalha.",
   },
 
   trajectory: {

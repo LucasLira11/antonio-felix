@@ -31,9 +31,9 @@ export default function ContactPage() {
   return (
     <Page>
       <section aria-labelledby="contact-title" className="shell pb-[var(--section)] pt-12 md:pt-20">
-        <SectionLabel index="04" className="mb-6">Contato</SectionLabel>
-        <h1 id="contact-title" className="display-xl max-w-[12ch]">
-          Bora <em className="italic">conversar</em>?
+        <SectionLabel className="mb-4">Contato</SectionLabel>
+        <h1 id="contact-title" className="display-lg max-w-[16ch]">
+          Bora conversar?
         </h1>
         <LevelLine className="mt-8" />
 
@@ -46,7 +46,7 @@ export default function ContactPage() {
                 Conta o que você quer fazer — reforma, mais um andar, casa nova ou legalização. Se tiver, manda foto da casa ou do terreno.
               </p>
             </div>
-            <a href={whatsappUrl()!} target="_blank" rel="noopener noreferrer" className="btn group shrink-0 self-start md:self-auto">
+            <a href={whatsappUrl()!} target="_blank" rel="noopener noreferrer" className="btn btn-solid group shrink-0 self-start md:self-auto">
               {whatsappLabel()} <ArrowOut className="arrow" />
               <span className="sr-only">(abre o WhatsApp em nova aba)</span>
             </a>

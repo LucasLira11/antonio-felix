@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Page } from "@/components/layout/page";
+import { HowItWorks } from "@/components/home/how-it-works";
 import { Provisional, SectionLabel } from "@/components/ui/annotations";
-import { ArrowRight } from "@/components/ui/icons";
+import { ArrowRight, Check } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
-import { process, services } from "@/content/services";
+import { projects, type ServiceType } from "@/content/projects";
+import { services } from "@/content/services";
 import { site, whatsappUrl } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -13,97 +15,111 @@ export const metadata: Metadata = {
   alternates: { canonical: "/servicos" },
 };
 
+/** Liga cada serviço aos exemplos de projeto do mesmo tipo. */
+const EXAMPLES: Record<string, ServiceType> = {
+  "S—01": "Reforma e ampliação",
+  "S—02": "Casa nova",
+  "S—03": "Legalização",
+};
+
 export default function ServicesPage() {
   const unconfirmed = services.some((s) => !s.confirmed);
+  const wa = whatsappUrl();
 
   return (
     <Page>
-      <section aria-labelledby="services-title" className="shell pb-16 pt-12 md:pb-24 md:pt-20">
-        <div className="grid-12 items-end gap-y-8">
-          <div className="col-span-12 md:col-span-7">
-            <SectionLabel index="03" className="mb-6">O que ele faz</SectionLabel>
-            <h1 id="services-title" className="display-xl">Serviços</h1>
-          </div>
-          <div className="col-span-12 md:col-span-4 md:col-start-9">
-            {site.demoMode && unconfirmed ? (
-              <div className="border border-dashed border-redline/50 p-5">
-                <Provisional label="A confirmar" />
-                <p className="mt-3 text-sm text-graphite">
-                  A lista abaixo é uma estrutura de exemplo. Os serviços efetivamente prestados por {site.name} ainda
-                  serão confirmados e podem ser diferentes.
-                </p>
-              </div>
-            ) : (
-              <p className="body-lg text-graphite">Da primeira conversa ao projeto pronto — e, quando precisa, até a aprovação na prefeitura. Atendimento em {site.serviceArea}.</p>
-            )}
-          </div>
-        </div>
+      <section aria-labelledby="services-title" className="shell pb-12 pt-12 md:pt-20">
+        <SectionLabel>Serviços</SectionLabel>
+        <h1 id="services-title" className="display-lg mt-4 max-w-[20ch]">O que o Antônio faz</h1>
+        <p className="body-lg mt-6 max-w-[56ch] text-graphite">
+          Três tipos de trabalho, da primeira conversa ao projeto pronto — e, quando precisa, até a aprovação na
+          prefeitura. Atendimento em {site.serviceArea}.
+        </p>
+        {site.demoMode && unconfirmed && <Provisional label="A confirmar" className="mt-4" />}
+
+        <nav aria-label="Ir para o serviço" className="mt-8 flex flex-wrap gap-2">
+          {services.map((s) => (
+            <a
+              key={s.code}
+              href={`#${s.code.replace("—", "")}`}
+              className="border border-ink/25 px-4 py-2 text-[0.95rem] font-medium transition-colors duration-300 hover:border-ink"
+            >
+              {s.title}
+            </a>
+          ))}
+        </nav>
       </section>
 
-      {/* Lista de serviços */}
-      <section aria-label="Lista de serviços" className="shell pb-[var(--section)]">
-        <ol className="border-t border-ink">
-          {services.map((s) => (
-            <li key={s.code} id={s.code.replace("—", "")} className="scroll-mt-28 border-b border-ink/20">
-              <Reveal className="grid-12 gap-y-5 py-10 md:py-14">
-                <p className="annot col-span-12 flex items-center gap-3 md:col-span-2">
-                  <span className="text-redline">{s.code}</span>
-                  {!s.confirmed && site.demoMode && <span className="text-graphite">a confirmar</span>}
-                </p>
-                <h2 className="display-lg col-span-12 md:col-span-5">{s.title}</h2>
-                <div className="col-span-12 md:col-span-4 md:col-start-9">
-                  <p className="text-graphite">{s.summary}</p>
-                  <ul className="mt-6 flex flex-wrap gap-2">
+      <section aria-label="Lista de serviços" className="shell space-y-6 pb-[var(--section)]">
+        {services.map((s) => {
+          const examples = projects.filter((p) => p.service === EXAMPLES[s.code]);
+          const serviceWa = whatsappUrl(`Olá, Antônio! Vi no site o serviço "${s.title}" e queria conversar.`);
+          return (
+            <article
+              key={s.code}
+              id={s.code.replace("—", "")}
+              aria-labelledby={`t-${s.code}`}
+              className="scroll-mt-28 border border-ink/20"
+            >
+              <Reveal className="grid gap-8 p-6 md:grid-cols-2 md:gap-12 md:p-10">
+                <div>
+                  <h2 id={`t-${s.code}`} className="display-md">{s.title}</h2>
+                  <p className="annot mt-6 text-graphite">Para quem é</p>
+                  <p className="mt-2">{s.summary}</p>
+                  {examples.length > 0 && (
+                    <>
+                      <p className="annot mt-6 text-graphite">Veja um exemplo</p>
+                      <ul className="mt-2 space-y-1.5">
+                        {examples.map((p) => (
+                          <li key={p.slug}>
+                            <Link href={`/projetos/${p.slug}`} className="group inline-flex items-center gap-2 font-medium">
+                              <span className="link-draw">{p.title}</span>
+                              <ArrowRight className="arrow" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </div>
+                <div className="flex flex-col bg-paper-deep/60 p-6 md:p-8">
+                  <p className="annot text-graphite">O que está incluído</p>
+                  <ul className="mt-4 space-y-3">
                     {s.scope.map((item) => (
-                      <li key={item} className="annot border border-ink/25 px-2.5 py-1.5">
+                      <li key={item} className="flex gap-3">
+                        <Check className="mt-1 h-4 w-4 shrink-0 text-redline" />
                         {item}
                       </li>
                     ))}
                   </ul>
+                  {serviceWa && (
+                    <a href={serviceWa} target="_blank" rel="noopener noreferrer" className="btn btn-solid group mt-8 self-start">
+                      Pedir orçamento
+                      <ArrowRight className="arrow" />
+                    </a>
+                  )}
                 </div>
               </Reveal>
-            </li>
-          ))}
-        </ol>
+            </article>
+          );
+        })}
       </section>
 
-      {/* Processo */}
-      <section aria-labelledby="process-title" className="on-dark bg-ink text-paper">
-        <div className="shell section-y">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <SectionLabel index="B" tone="dark">Passo a passo</SectionLabel>
-              <h2 id="process-title" className="display-lg mt-6">Como funciona</h2>
-            </div>
-            {process.provisional && <Provisional tone="dark" />}
+      <HowItWorks />
+
+      <section aria-labelledby="services-cta" className="shell section-y">
+        <div className="flex flex-col items-start justify-between gap-6 bg-paper-deep p-6 md:flex-row md:items-center md:p-10">
+          <div>
+            <h2 id="services-cta" className="text-2xl font-medium">Não sabe qual serviço é o seu?</h2>
+            <p className="mt-2 max-w-[48ch] text-graphite">Conta o que você quer fazer na casa. O Antônio explica o caminho.</p>
           </div>
-          {/* Etapas desenhadas sobre uma linha de cota contínua */}
-          <ol className="relative mt-16 grid gap-y-12 md:grid-cols-4 md:gap-x-[var(--gutter)]">
-            <span aria-hidden="true" className="absolute left-0 right-0 top-[0.6rem] hidden h-px bg-redline-lt/60 md:block" />
-            {process.steps.map((step, i) => (
-              <Reveal as="li" key={step.n} delay={i * 100} className="relative">
-                <span aria-hidden="true" className="relative z-10 block h-5 w-px bg-redline-lt" />
-                <p className="annot mt-5 text-redline-lt">{step.n}</p>
-                <h3 className="display-md mt-3">{step.title}</h3>
-                <p className="mt-4 max-w-[34ch] text-fog">{step.text}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="shell section-y">
-        <div className="flex flex-wrap items-end justify-between gap-8">
-          <p className="display-lg max-w-[18ch]">
-            Tem uma <em className="italic">obra</em> em mente?
-          </p>
-          {whatsappUrl() ? (
-            <a href={whatsappUrl()!} target="_blank" rel="noopener noreferrer" className="btn group">
+          {wa ? (
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-solid group shrink-0">
               Chamar no WhatsApp <ArrowRight className="arrow" />
             </a>
           ) : (
-            <Link href="/contato" className="btn group">
-              Conversar sobre a obra <ArrowRight className="arrow" />
+            <Link href="/contato" className="btn btn-solid group shrink-0">
+              Entrar em contato <ArrowRight className="arrow" />
             </Link>
           )}
         </div>
