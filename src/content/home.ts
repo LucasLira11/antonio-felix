@@ -69,6 +69,14 @@ export const home = {
         a: "Depende do tamanho e do tipo de serviço — uma reforma de um cômodo é diferente de uma casa nova. Conta o que você precisa pelo WhatsApp que o Antônio passa o orçamento.",
       },
       {
+        q: "O que é RRT e quando eu preciso?",
+        a: "É o Registro de Responsabilidade Técnica: o documento em que o arquiteto assume a responsabilidade pelo projeto ou pela obra. A prefeitura, o banco ou o condomínio costumam pedir. O Antônio emite o RRT do serviço que for feito.",
+      },
+      {
+        q: "Faz obra comercial?",
+        a: "No momento, não. O atendimento é para casas e apartamentos — obras e reformas residenciais.",
+      },
+      {
         q: "Atende em quais bairros?",
         a: "Bangu e região. Se você mora em outro bairro, manda mensagem mesmo assim para confirmar.",
       },

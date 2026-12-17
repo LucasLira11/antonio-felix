@@ -11,7 +11,7 @@ import { site, whatsappUrl } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Serviços",
-  description: `Reforma e ampliação, projeto de casa nova e legalização na prefeitura com ${site.name}, ${site.discipline.toLowerCase()} em ${site.place}.`,
+  description: `Obras e reformas residenciais, projeto de casa nova, legalização na prefeitura e emissão de RRT com ${site.name}, ${site.discipline.toLowerCase()} em ${site.place}.`,
   alternates: { canonical: "/servicos" },
 };
 
@@ -32,7 +32,7 @@ export default function ServicesPage() {
         <SectionLabel>Serviços</SectionLabel>
         <h1 id="services-title" className="display-lg mt-4 max-w-[20ch]">O que o Antônio faz</h1>
         <p className="body-lg mt-6 max-w-[56ch] text-graphite">
-          Três tipos de trabalho, da primeira conversa ao projeto pronto — e, quando precisa, até a aprovação na
+          Do projeto à documentação, da primeira conversa ao projeto pronto — e, quando precisa, até a aprovação na
           prefeitura. Atendimento em {site.serviceArea}.
         </p>
         {site.demoMode && unconfirmed && <Provisional label="A confirmar" className="mt-4" />}

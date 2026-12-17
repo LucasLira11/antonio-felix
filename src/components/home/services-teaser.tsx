@@ -15,7 +15,7 @@ export function ServicesTeaser() {
         <p className="text-graphite">Atendimento em {site.serviceArea}.</p>
       </div>
 
-      <ul className="mt-10 grid gap-6 md:grid-cols-3">
+      <ul className="mt-10 grid gap-6 md:grid-cols-2">
         {services.map((s, i) => (
           <Reveal as="li" key={s.code} delay={i * 80} className="flex flex-col border border-ink/20 p-6 md:p-7">
             <h3 className="text-[1.375rem] font-medium leading-tight">{s.title}</h3>

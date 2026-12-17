@@ -84,7 +84,7 @@ export default function AboutPage() {
       <section aria-labelledby="about-services" className="shell pb-[var(--section)]">
         <SectionLabel>Serviços</SectionLabel>
         <h2 id="about-services" className="display-md mt-4">No que ele pode ajudar</h2>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {services.map((s) => (
             <li key={s.code}>
               <Link

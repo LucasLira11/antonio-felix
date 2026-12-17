@@ -14,7 +14,7 @@ export const site = {
   /** Forma curta usada no monograma e em espaços reduzidos. */
   monogram: "AF",
   /** Profissão exibida junto ao nome. */
-  discipline: "Arquiteto",
+  discipline: "Arquiteto e Urbanista",
   /** Bairro / cidade — aparece em títulos, rodapé e busca do Google. */
   place: "Bangu, Rio de Janeiro",
   /** Região atendida (texto livre). */
@@ -24,7 +24,7 @@ export const site = {
    * PROVISÓRIO — revisar com o profissional.
    */
   description:
-    "Antônio Félix, arquiteto em Bangu, Rio de Janeiro. Projeto de reforma e ampliação, casa nova e legalização do imóvel na prefeitura.",
+    "Antônio Félix, arquiteto e urbanista em Bangu, Rio de Janeiro. Obras e reformas residenciais, projeto de casa nova, legalização do imóvel na prefeitura e emissão de RRT.",
   locale: "pt_BR",
   /**
    * Modo de demonstração.
@@ -39,7 +39,7 @@ export const site = {
 
 export const contact = {
   /** Número completo com DDI e DDD, apenas dígitos. Ex.: "5511999999999" */
-  whatsapp: "5522997793222" as string | null,
+  whatsapp: "5521991004627" as string | null,
   /** Mensagem inicial sugerida ao abrir o WhatsApp. */
   whatsappMessage: "Olá, Antônio! Vi seu site e queria conversar sobre uma obra.",
   /** Ex.: "contato@antoniofelix.com.br" */

@@ -83,7 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       ...(contact.address ? { streetAddress: contact.address } : {}),
     },
     areaServed: site.serviceArea,
-    knowsAbout: ["Reforma", "Ampliação", "Projeto residencial", "Legalização de imóveis"],
+    knowsAbout: ["Reforma", "Ampliação", "Projeto residencial", "Legalização de imóveis", "Emissão de RRT"],
     ...(instagramUrl() && { sameAs: [instagramUrl()] }),
   };
 

@@ -1,8 +1,9 @@
 /**
  * SERVIÇOS
  * ---------------------------------------------------------------
- * Serviços confirmados: reforma e ampliação, projeto de casa nova e
- * legalização na prefeitura. Os textos de cada um ainda são
+ * Serviços confirmados: obras e reformas (residenciais — não está
+ * atendendo obra comercial), projeto de casa nova, legalização na
+ * prefeitura e emissão de RRT. Os textos de cada um ainda são
  * PROVISÓRIOS — revise com o Antônio (ajuste o que entra em cada serviço).
  *
  * `confirmed: true` = o serviço é oferecido de verdade.
@@ -20,10 +21,10 @@ export type Service = {
 export const services: Service[] = [
   {
     code: "S—01",
-    title: "Reforma e ampliação",
+    title: "Obras e reformas",
     summary:
-      "Para quem quer mudar a casa que já tem: aumentar um cômodo, abrir a cozinha, aproveitar a laje ou subir mais um andar — com tudo planejado antes de quebrar a primeira parede.",
-    scope: ["Visita e medição da casa", "Estudo do que dá para fazer", "Projeto da reforma", "Mais um andar / laje"],
+      "Para quem quer mudar a casa que já tem: reformar, aumentar um cômodo, abrir a cozinha, aproveitar a laje ou subir mais um andar — com tudo planejado antes de quebrar a primeira parede. Atendimento residencial.",
+    scope: ["Visita e medição da casa", "Estudo do que dá para fazer", "Projeto da reforma ou ampliação", "Mais um andar / laje"],
     confirmed: true,
   },
   {
@@ -40,6 +41,14 @@ export const services: Service[] = [
     summary:
       "Para quem precisa regularizar o imóvel ou aprovar uma obra: levantamento da situação, projeto dentro das regras e entrada do processo na prefeitura.",
     scope: ["Levantamento do imóvel", "Projeto para aprovação", "Acompanhamento do processo"],
+    confirmed: true,
+  },
+  {
+    code: "S—04",
+    title: "Emissão de RRT",
+    summary:
+      "O RRT (Registro de Responsabilidade Técnica) é o documento em que o arquiteto assume a responsabilidade técnica por um projeto ou obra. Costuma ser pedido pela prefeitura, por bancos e por condomínios.",
+    scope: ["RRT de projeto", "RRT de obra ou reforma", "Responsabilidade técnica com segurança"],
     confirmed: true,
   },
 ];

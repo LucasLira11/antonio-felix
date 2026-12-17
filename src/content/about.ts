@@ -63,6 +63,6 @@ export const about = {
   /** Confirmados: são os serviços oferecidos. */
   specialties: {
     provisional: false,
-    items: ["Reforma e ampliação", "Projeto de casa nova", "Legalização na prefeitura"],
+    items: ["Obras e reformas", "Projeto de casa nova", "Legalização na prefeitura", "Emissão de RRT"],
   },
 };
