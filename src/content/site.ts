@@ -43,7 +43,7 @@ export const contact = {
   /** Mensagem inicial sugerida ao abrir o WhatsApp. */
   whatsappMessage: "Olá, Antônio! Vi seu site e queria conversar sobre uma obra.",
   /** Ex.: "contato@antoniofelix.com.br" */
-  email: null as string | null,
+  email: "afelixsoul@gmail.com" as string | null,
   /** Apenas o usuário, sem @. Ex.: "antoniofelix.arq" */
   instagram: "arq.antoniof" as string | null,
   /** Cidade / região de atuação. */

@@ -34,11 +34,11 @@ export const about = {
     ],
   },
 
+  /** Informado pelo Antônio. */
   education: {
-    provisional: true,
+    provisional: false,
     items: [
-      { period: "Ano — Ano", title: "Graduação em Arquitetura e Urbanismo", place: "Instituição a informar" },
-      { period: "Ano", title: "Especialização / pós-graduação (se houver)", place: "Instituição a informar" },
+      { period: "Formado em 2011", title: "Arquitetura e Urbanismo", place: "Faculdades Integradas Silva e Souza" },
     ] satisfies TimelineItem[],
   },
 

@@ -90,23 +90,14 @@ export default function ContactPage() {
             </ul>
           </div>
 
-          {/* Formulário */}
-          <div className="col-span-12 md:col-span-6 md:col-start-7">
-            <h2 className="annot mb-6 text-graphite">Escreva uma mensagem</h2>
-            {formEnabled ? (
+          {/* Formulário — aparece quando o envio de e-mails está configurado
+              (variáveis RESEND_API_KEY e CONTACT_TO_EMAIL, ver README). */}
+          {formEnabled && (
+            <div className="col-span-12 md:col-span-6 md:col-start-7">
+              <h2 className="annot mb-6 text-graphite">Escreva uma mensagem</h2>
               <ContactForm />
-            ) : (
-              <div className="photo-slot flex min-h-[20rem] items-end p-6">
-                <div className="max-w-sm bg-paper-deep p-4">
-                  <p className="annot text-redline">Formulário inativo</p>
-                  <p className="mt-2 text-sm text-graphite">
-                    O formulário é exibido automaticamente quando o envio de e-mails estiver configurado
-                    (variáveis <code className="annot">RESEND_API_KEY</code> e <code className="annot">CONTACT_TO_EMAIL</code>). Até lá, use os canais diretos.
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </section>
     </Page>
