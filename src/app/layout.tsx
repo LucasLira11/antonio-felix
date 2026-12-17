@@ -7,6 +7,7 @@ import { SkipLink } from "@/components/layout/skip-link";
 import { WhatsappFloat } from "@/components/layout/whatsapp-float";
 import { contact, instagramUrl, site } from "@/content/site";
 import { services } from "@/content/services";
+import { about } from "@/content/about";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     name: site.name,
     description: site.description,
     url: siteUrl,
+    ...(about.portrait && { image: `${siteUrl}${about.portrait.src}` }),
     ...(contact.email && { email: contact.email }),
     ...(contact.whatsapp && { telephone: `+${contact.whatsapp}` }),
     address: {

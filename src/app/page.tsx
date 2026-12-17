@@ -6,6 +6,7 @@ import { ServicesTeaser } from "@/components/home/services-teaser";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { Closing } from "@/components/home/closing";
 import { Faq } from "@/components/home/faq";
+import { AboutTeaser } from "@/components/home/about-teaser";
 
 export default function HomePage() {
   return (
@@ -15,6 +16,7 @@ export default function HomePage() {
       <HowItWorks />
       <SelectedProjects />
       <Intro />
+      <AboutTeaser />
       <Faq />
       <Closing />
     </Page>

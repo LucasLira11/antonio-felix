@@ -19,18 +19,25 @@ export const about = {
    * /public/images/sobre/ e informe o caminho, ex.: "/images/sobre/retrato.jpg".
    * Enquanto for `null`, o site exibe um quadro reservado para a foto.
    */
-  portrait: null as null | { src: string; alt: string },
+  portrait: {
+    src: "/images/sobre/antonio-felix.jpg",
+    alt: "Retrato de Antônio Félix, de camisa polo azul e óculos, sobre fundo claro",
+  } as null | { src: string; alt: string },
 
+  /** Informado pelo Antônio. */
+  experienceLine: "Mais de 16 anos de experiência como arquiteto",
+
+  /** Montado a partir do que o Antônio informou. Ajuste com as palavras dele. */
   intro: {
-    provisional: true,
-    lead: "Aqui entra uma frase do próprio Antônio sobre quem ele é e como trabalha.",
+    provisional: false,
+    lead: "Arquiteto e urbanista com mais de 16 anos de experiência, atendendo famílias em Bangu, Realengo, Campo Grande e Padre Miguel.",
   },
 
   trajectory: {
-    provisional: true,
+    provisional: false,
     paragraphs: [
-      "Texto provisório. Aqui entra a história do Antônio: como chegou à arquitetura, a ligação com Bangu e com a região, e o que aprendeu nas obras por onde passou.",
-      "Texto provisório. Um segundo parágrafo pode falar do dia a dia do trabalho: o tipo de obra que mais faz, como atende as famílias e o que mais gosta de resolver.",
+      "Formado em Arquitetura e Urbanismo pelas Faculdades Integradas Silva e Souza, o Antônio acompanha a casa do começo ao fim: projeto de casa nova, estudo de viabilidade, reformas e ampliações — e a documentação, com legalização do imóvel, regularização de IPTU e emissão de RRT.",
+      "Também cuida da parte prática: consultoria em impermeabilização, instalações elétricas de baixa tensão e pintura. O atendimento é residencial, para casas e apartamentos.",
     ],
   },
 

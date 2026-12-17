@@ -15,7 +15,7 @@ export const home = {
     statement:
       "Antes de quebrar parede ou comprar material, você tem um projeto: sabe o que vai ser feito, quanto vai gastar e fica com tudo certo na prefeitura.",
     /** Pontos rápidos logo abaixo do botão. */
-    points: ["Visita para medir a casa ou o terreno", "Projeto explicado em linguagem simples", "Atende Bangu, Realengo, Campo Grande e Padre Miguel"],
+    points: ["Mais de 16 anos como arquiteto", "Visita para medir a casa ou o terreno", "Atende Bangu, Realengo, Campo Grande e Padre Miguel"],
   },
 
   /** Comparação "sem projeto × com projeto". */
