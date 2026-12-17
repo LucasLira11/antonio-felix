@@ -1,0 +1,108 @@
+import type { Metadata, Viewport } from "next";
+import { Archivo, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
+import { DemoBanner } from "@/components/layout/demo-banner";
+import { SkipLink } from "@/components/layout/skip-link";
+import { contact, instagramUrl, site } from "@/content/site";
+import { getSiteUrl } from "@/lib/site-url";
+import "./globals.css";
+
+const display = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const sans = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin"],
+  axes: ["wdth"],
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
+const siteUrl = getSiteUrl();
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${site.name} — ${site.discipline}`,
+    template: `%s — ${site.name}`,
+  },
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: site.locale,
+    siteName: site.name,
+    title: `${site.name} — ${site.discipline}`,
+    description: site.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — ${site.discipline}`,
+    description: site.description,
+  },
+  robots: site.demoMode
+    ? { index: false, follow: true } // não indexar enquanto o conteúdo for demonstrativo
+    : { index: true, follow: true },
+  formatDetection: { telephone: false, email: false, address: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ededea",
+  colorScheme: "light",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: site.name,
+    description: site.description,
+    url: siteUrl,
+    ...(contact.email && { email: contact.email }),
+    ...(contact.whatsapp && { telephone: `+${contact.whatsapp}` }),
+    ...(contact.location && { areaServed: contact.location }),
+    ...(instagramUrl() && { sameAs: [instagramUrl()] }),
+  };
+
+  return (
+    <html
+      lang="pt-BR"
+      className={`no-js ${display.variable} ${sans.variable} ${mono.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          // remove a classe no-js antes da pintura: as animações de entrada só valem com JS
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.remove('no-js')" }}
+        />
+      </head>
+      <body className="flex min-h-svh flex-col">
+        <SkipLink />
+        <DemoBanner />
+        <Header />
+        <main id="conteudo" className="flex-1 focus:outline-none" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </body>
+    </html>
+  );
+}

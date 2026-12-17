@@ -1,0 +1,469 @@
+@import "tailwindcss";
+
+/* ============================================================
+   TOKENS — ver docs/DIRECAO-DE-ARTE.md
+   ============================================================ */
+@theme {
+  --color-paper: #ededea;
+  --color-paper-deep: #e2e2de;
+  --color-ink: #141516;
+  --color-ink-soft: #1e2022;
+  --color-graphite: #56595c;
+  --color-concrete: #b9bab6;
+  --color-redline: #bf3818;
+  --color-redline-lt: #ff6b47;
+  --color-fog: #a7a9ab; /* texto secundário sobre fundo escuro (7,6:1 sobre ink) */
+
+  --font-display: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --ease-arch: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --breakpoint-xs: 26rem;
+}
+
+:root {
+  --margin: clamp(1.25rem, 4vw, 3.5rem);
+  --gutter: clamp(1rem, 1.6vw, 1.75rem);
+  --section: clamp(6rem, 14vw, 12rem);
+  --header-h: 4.25rem;
+  --hairline: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+  --hairline-strong: 1px solid var(--color-ink);
+  --hairline-dark: 1px solid color-mix(in srgb, var(--color-paper) 18%, transparent);
+  color-scheme: light;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-feature-settings: "ss01", "kern";
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-redline);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-redline);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-redline-lt);
+  }
+
+  img {
+    user-select: none;
+  }
+}
+
+/* ============================================================
+   LAYOUT — grade de 12 colunas
+   ============================================================ */
+@utility shell {
+  width: 100%;
+  padding-inline: var(--margin);
+  margin-inline: auto;
+  max-width: 120rem;
+}
+
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+@utility section-y {
+  padding-block: var(--section);
+}
+
+/* ============================================================
+   TIPOGRAFIA
+   ============================================================ */
+
+/* Anotação técnica — a "voz" do desenho */
+@utility annot {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+@utility annot-lg {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+
+@utility display-xxl {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(4.25rem, 15.5vw, 16rem);
+  line-height: 0.84;
+  letter-spacing: -0.035em;
+}
+
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.25rem, 9vw, 9.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+@utility display-lg {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.6vw, 5.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+@utility display-md {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.875rem, 3.4vw, 3.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+@utility lede {
+  font-family: var(--font-sans);
+  font-size: clamp(1.375rem, 2.6vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+  font-weight: 350;
+  font-variation-settings: "wdth" 96;
+}
+
+@utility body-lg {
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  line-height: 1.62;
+}
+
+@utility wide {
+  font-variation-settings: "wdth" 118;
+}
+
+/* Itálico serifado para ênfases inline em textos em grotesca */
+.em-serif {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: 1.08em;
+}
+
+/* ============================================================
+   COMPONENTES BÁSICOS
+   ============================================================ */
+
+/* Link com sublinhado que se desenha */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.6s var(--ease-arch);
+  padding-bottom: 0.08em;
+}
+.link-draw:hover,
+.link-draw:focus-visible,
+[aria-current="page"] .link-draw,
+.group:hover .link-draw,
+.group:focus-visible .link-draw {
+  background-size: 100% 1px;
+}
+
+/* Imagem com aproximação lenta no hover */
+.img-zoom img {
+  transition: transform 1.2s var(--ease-out-soft), filter 0.8s var(--ease-arch);
+  will-change: transform;
+}
+@media (hover: hover) {
+  .group:hover .img-zoom img,
+  .group:focus-visible .img-zoom img {
+    transform: scale(1.035);
+  }
+}
+
+/* Linha fina */
+.rule {
+  border-top: var(--hairline);
+}
+.rule-strong {
+  border-top: var(--hairline-strong);
+}
+
+/* Área de imagem reservada — convenção de desenho técnico (retângulo com X) */
+.photo-slot {
+  background-color: var(--color-paper-deep);
+  background-image:
+    linear-gradient(
+      to top right,
+      transparent calc(50% - 0.5px),
+      color-mix(in srgb, var(--color-ink) 22%, transparent) calc(50% - 0.5px),
+      color-mix(in srgb, var(--color-ink) 22%, transparent) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to bottom right,
+      transparent calc(50% - 0.5px),
+      color-mix(in srgb, var(--color-ink) 22%, transparent) calc(50% - 0.5px),
+      color-mix(in srgb, var(--color-ink) 22%, transparent) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    );
+  outline: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+  outline-offset: -1px;
+}
+
+/* Marcação de conteúdo provisório */
+.tbd {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in srgb, var(--color-redline) 70%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+/* Botão principal — retangular, com preenchimento que sobe */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1.05rem 1.5rem 1rem;
+  border: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.45s var(--ease-arch);
+  cursor: pointer;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-ink);
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease-arch);
+}
+.btn:hover,
+.btn:focus-visible {
+  color: var(--color-paper);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: translateY(0);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: progress;
+}
+.on-dark .btn::before {
+  background: var(--color-paper);
+}
+.on-dark .btn:hover,
+.on-dark .btn:focus-visible {
+  color: var(--color-ink);
+}
+
+/* Seta que avança no hover */
+.arrow {
+  display: inline-block;
+  transition: transform 0.5s var(--ease-arch);
+}
+.group:hover .arrow,
+.group:focus-visible .arrow,
+.btn:hover .arrow,
+.btn:focus-visible .arrow {
+  transform: translateX(0.3em);
+}
+.group:hover .arrow-diag,
+.group:focus-visible .arrow-diag {
+  transform: translate(0.2em, 0.2em);
+}
+
+/* ============================================================
+   MOVIMENTO — entradas e revelações
+   ============================================================ */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes unveil {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hero */
+.hero-word {
+  display: inline-block;
+  animation: rise 1.25s var(--ease-out-soft) both;
+}
+.hero-ground {
+  transform-origin: left center;
+  animation: draw-x 1.4s var(--ease-arch) both;
+}
+.hero-photo {
+  animation: unveil 1.5s var(--ease-arch) 0.35s both;
+}
+.hero-fade {
+  animation: fade-up 1s var(--ease-out-soft) both;
+}
+
+/* Revelação no scroll (controlada por <Reveal>) */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 1s var(--ease-out-soft),
+    transform 1.1s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+/* O recorte fica no filho: um alvo totalmente recortado nunca "intersecta" para o IntersectionObserver */
+.reveal-img > * {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.3s var(--ease-arch);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+.reveal-img.is-in > * {
+  clip-path: inset(0 0 0 0);
+}
+/* Sem JavaScript, nada fica escondido */
+.no-js .reveal,
+.no-js .reveal-img > * {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
+
+/* ============================================================
+   TRANSIÇÕES DE PÁGINA — View Transitions API
+   ============================================================ */
+::view-transition {
+  pointer-events: none;
+}
+/* O restante do documento (cabeçalho, rodapé) troca sem animação */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.page) {
+  animation: 180ms var(--ease-arch) both page-out;
+}
+::view-transition-new(.page) {
+  animation: 520ms var(--ease-out-soft) 120ms both page-in;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* ============================================================
+   ACESSIBILIDADE — movimento reduzido
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal,
+  .reveal-img > * {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
