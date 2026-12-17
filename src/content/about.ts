@@ -60,9 +60,25 @@ export const about = {
     ],
   },
 
+  /** Informado pelo Antônio: o que ele está estudando agora. */
+  now: {
+    title: "Estudando agora",
+    text: "Retomando a prática no Revit, com a metodologia BIM — o projeto feito como um modelo 3D da casa, com paredes, medidas e materiais ligados entre si, o que ajuda a enxergar a obra antes de ela começar.",
+  },
+
   /** Confirmados: são os serviços oferecidos. */
   specialties: {
     provisional: false,
-    items: ["Obras e reformas", "Projeto de casa nova", "Legalização na prefeitura", "Emissão de RRT"],
+    items: [
+      "Projeto de casa nova",
+      "Estudo de viabilidade",
+      "Obras e reformas",
+      "Consultoria em impermeabilização",
+      "Instalações elétricas de baixa tensão",
+      "Pintura residencial",
+      "Legalização de imóveis",
+      "Regularização de IPTU",
+      "Emissão de RRT",
+    ],
   },
 };

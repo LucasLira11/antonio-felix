@@ -5,21 +5,14 @@ import { HowItWorks } from "@/components/home/how-it-works";
 import { Provisional, SectionLabel } from "@/components/ui/annotations";
 import { ArrowRight, Check } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
-import { projects, type ServiceType } from "@/content/projects";
-import { services } from "@/content/services";
+import { getProject, type Project } from "@/content/projects";
+import { serviceGroups, services, servicesInGroup } from "@/content/services";
 import { site, whatsappUrl } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Serviços",
-  description: `Obras e reformas residenciais, projeto de casa nova, legalização na prefeitura e emissão de RRT com ${site.name}, ${site.discipline.toLowerCase()} em ${site.place}.`,
+  description: `Projeto de casa nova, estudo de viabilidade, obras e reformas, impermeabilização, elétrica, pintura, legalização, IPTU e RRT com ${site.name}, ${site.discipline.toLowerCase()} em ${site.place}.`,
   alternates: { canonical: "/servicos" },
-};
-
-/** Liga cada serviço aos exemplos de projeto do mesmo tipo. */
-const EXAMPLES: Record<string, ServiceType> = {
-  "S—01": "Reforma e ampliação",
-  "S—02": "Casa nova",
-  "S—03": "Legalização",
 };
 
 export default function ServicesPage() {
@@ -32,78 +25,76 @@ export default function ServicesPage() {
         <SectionLabel>Serviços</SectionLabel>
         <h1 id="services-title" className="display-lg mt-4 max-w-[20ch]">O que o Antônio faz</h1>
         <p className="body-lg mt-6 max-w-[56ch] text-graphite">
-          Do projeto à documentação, da primeira conversa ao projeto pronto — e, quando precisa, até a aprovação na
-          prefeitura. Atendimento em {site.serviceArea}.
+          Do projeto à obra e à documentação. Atendimento residencial em {site.serviceArea} — no momento, sem obras
+          comerciais.
         </p>
         {site.demoMode && unconfirmed && <Provisional label="A confirmar" className="mt-4" />}
 
-        <nav aria-label="Ir para o serviço" className="mt-8 flex flex-wrap gap-2">
-          {services.map((s) => (
+        <nav aria-label="Grupos de serviço" className="mt-8 flex flex-wrap gap-2">
+          {serviceGroups.map((g) => (
             <a
-              key={s.code}
-              href={`#${s.code.replace("—", "")}`}
+              key={g.id}
+              href={`#${g.id}`}
               className="border border-ink/25 px-4 py-2 text-[0.95rem] font-medium transition-colors duration-300 hover:border-ink"
             >
-              {s.title}
+              {g.title}
             </a>
           ))}
         </nav>
       </section>
 
-      <section aria-label="Lista de serviços" className="shell space-y-6 pb-[var(--section)]">
-        {services.map((s) => {
-          const examples = projects.filter((p) => p.service === EXAMPLES[s.code]);
-          const serviceWa = whatsappUrl(`Olá, Antônio! Vi no site o serviço "${s.title}" e queria conversar.`);
-          return (
-            <article
-              key={s.code}
-              id={s.code.replace("—", "")}
-              aria-labelledby={`t-${s.code}`}
-              className="scroll-mt-28 border border-ink/20"
-            >
-              <Reveal className="grid gap-8 p-6 md:grid-cols-2 md:gap-12 md:p-10">
-                <div>
-                  <h2 id={`t-${s.code}`} className="display-md">{s.title}</h2>
-                  <p className="annot mt-6 text-graphite">Para quem é</p>
-                  <p className="mt-2">{s.summary}</p>
-                  {examples.length > 0 && (
-                    <>
-                      <p className="annot mt-6 text-graphite">Veja um exemplo</p>
-                      <ul className="mt-2 space-y-1.5">
-                        {examples.map((p) => (
-                          <li key={p.slug}>
-                            <Link href={`/projetos/${p.slug}`} className="group inline-flex items-center gap-2 font-medium">
-                              <span className="link-draw">{p.title}</span>
-                              <ArrowRight className="arrow" />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                </div>
-                <div className="flex flex-col bg-paper-deep/60 p-6 md:p-8">
-                  <p className="annot text-graphite">O que está incluído</p>
-                  <ul className="mt-4 space-y-3">
-                    {s.scope.map((item) => (
-                      <li key={item} className="flex gap-3">
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-redline" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  {serviceWa && (
-                    <a href={serviceWa} target="_blank" rel="noopener noreferrer" className="btn btn-solid group mt-8 self-start">
-                      Pedir orçamento
-                      <ArrowRight className="arrow" />
-                    </a>
-                  )}
-                </div>
-              </Reveal>
-            </article>
-          );
-        })}
-      </section>
+      {serviceGroups.map((g) => (
+        <section key={g.id} id={g.id} aria-labelledby={`g-${g.id}`} className="shell scroll-mt-28 pb-[var(--section)]">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-4">
+            <h2 id={`g-${g.id}`} className="display-md">{g.title}</h2>
+            <p className="text-graphite">{g.intro}</p>
+          </div>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {servicesInGroup(g.id).map((s) => {
+              const examples = (s.examples ?? []).map(getProject).filter((p): p is Project => Boolean(p));
+              const serviceWa = whatsappUrl(`Olá, Antônio! Vi no site o serviço "${s.title}" e queria conversar.`);
+              return (
+                <article key={s.id} id={s.id} aria-labelledby={`t-${s.id}`} className="scroll-mt-28">
+                  <Reveal className="flex h-full flex-col border border-ink/20 p-6 md:p-8">
+                    <h3 id={`t-${s.id}`} className="text-[1.5rem] font-medium leading-tight">{s.title}</h3>
+                    <p className="mt-3 text-graphite">{s.summary}</p>
+                    <p className="annot mt-6 text-graphite">O que está incluído</p>
+                    <ul className="mt-3 space-y-2">
+                      {s.scope.map((item) => (
+                        <li key={item} className="flex gap-3">
+                          <Check className="mt-1 h-4 w-4 shrink-0 text-redline" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                    {examples.length > 0 && (
+                      <>
+                        <p className="annot mt-6 text-graphite">Veja um exemplo</p>
+                        <ul className="mt-2 space-y-1.5">
+                          {examples.map((p) => (
+                            <li key={p.slug}>
+                              <Link href={`/projetos/${p.slug}`} className="group inline-flex items-center gap-2">
+                                <span className="link-draw">{p.title}</span>
+                                <ArrowRight className="arrow" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                    {serviceWa && (
+                      <a href={serviceWa} target="_blank" rel="noopener noreferrer" className="group mt-auto inline-flex items-center gap-2 pt-7 font-medium text-redline">
+                        <span className="link-draw">Pedir orçamento pelo WhatsApp</span>
+                        <ArrowRight className="arrow" />
+                      </a>
+                    )}
+                  </Reveal>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
 
       <HowItWorks />
 

@@ -40,7 +40,7 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 18, letterSpacing: 2, color: "#56595c" }}>
           <span>{site.discipline.toUpperCase()}</span>
           <span>{site.place.toUpperCase()}</span>
-          <span>REFORMA · CASA NOVA · LEGALIZAÇÃO · RRT</span>
+          <span>PROJETO · OBRA · DOCUMENTAÇÃO</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontFamily: "Serif", fontSize: 196, lineHeight: 0.9, letterSpacing: -6 }}>

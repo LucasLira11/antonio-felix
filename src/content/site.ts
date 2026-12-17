@@ -24,7 +24,7 @@ export const site = {
    * PROVISÓRIO — revisar com o profissional.
    */
   description:
-    "Antônio Félix, arquiteto e urbanista em Bangu, Rio de Janeiro. Obras e reformas residenciais, projeto de casa nova, legalização do imóvel na prefeitura e emissão de RRT.",
+    "Antônio Félix, arquiteto e urbanista em Bangu, Rio de Janeiro. Projeto de casa nova, obras e reformas residenciais, impermeabilização, elétrica, pintura, legalização do imóvel, regularização de IPTU e RRT.",
   locale: "pt_BR",
   /**
    * Modo de demonstração.

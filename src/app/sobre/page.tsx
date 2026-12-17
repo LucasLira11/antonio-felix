@@ -7,7 +7,7 @@ import { PhotoSlot } from "@/components/ui/figure";
 import { ArrowRight, Check } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
 import { about, type TimelineItem } from "@/content/about";
-import { services } from "@/content/services";
+import { serviceGroups, servicesInGroup } from "@/content/services";
 import { site, whatsappUrl } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -73,7 +73,14 @@ export default function AboutPage() {
       </section>
 
       {/* Formação e experiência */}
-      <section aria-label="Formação e experiência" className="shell section-y">
+      <section aria-label={about.now.title} className="shell pt-[var(--section)]">
+        <div className="border-l-2 border-redline pl-5">
+          <p className="annot-lg text-redline">{about.now.title}</p>
+          <p className="mt-2 max-w-[60ch]">{about.now.text}</p>
+        </div>
+      </section>
+
+      <section aria-label="Formação e experiência" className="shell pb-[var(--section)] pt-10">
         <div className="grid gap-6 md:grid-cols-2">
           <Timeline title="Formação" items={about.education.items} provisional={about.education.provisional} />
           <Timeline title="Experiência" items={about.experience.items} provisional={about.experience.provisional} />
@@ -84,22 +91,23 @@ export default function AboutPage() {
       <section aria-labelledby="about-services" className="shell pb-[var(--section)]">
         <SectionLabel>Serviços</SectionLabel>
         <h2 id="about-services" className="display-md mt-4">No que ele pode ajudar</h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-          {services.map((s) => (
-            <li key={s.code}>
-              <Link
-                href={`/servicos#${s.code.replace("—", "")}`}
-                className="group flex h-full items-center justify-between gap-4 border border-ink/20 p-5 transition-colors duration-300 hover:border-ink"
-              >
-                <span className="flex items-center gap-3 font-medium">
-                  <Check className="h-4 w-4 shrink-0 text-redline" />
-                  <span className="link-draw">{s.title}</span>
-                </span>
-                <ArrowRight className="arrow shrink-0" />
-              </Link>
-            </li>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {serviceGroups.map((g) => (
+            <div key={g.id} className="border border-ink/20 p-6">
+              <h3 className="text-xl font-medium">{g.title}</h3>
+              <ul className="mt-4 space-y-2">
+                {servicesInGroup(g.id).map((s) => (
+                  <li key={s.id}>
+                    <Link href={`/servicos#${s.id}`} className="group flex gap-2.5">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-redline" />
+                      <span className="link-draw">{s.title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-6 bg-paper-deep p-6 md:flex-row md:items-center md:p-10">
           <div>

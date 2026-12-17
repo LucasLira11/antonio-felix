@@ -69,6 +69,14 @@ export const home = {
         a: "Depende do tamanho e do tipo de serviço — uma reforma de um cômodo é diferente de uma casa nova. Conta o que você precisa pelo WhatsApp que o Antônio passa o orçamento.",
       },
       {
+        q: "Minha laje está vazando. O que fazer?",
+        a: "Antes de comprar qualquer produto, vale descobrir de onde vem a água. Na consultoria em impermeabilização, o Antônio vai até a casa, identifica a causa e indica a solução e o material certo.",
+      },
+      {
+        q: "O IPTU da minha casa está errado. Tem como corrigir?",
+        a: "Quando o cadastro na prefeitura não bate com a casa real — área diferente, construção que não aparece —, dá para pedir a regularização. O Antônio confere o cadastro, mede a casa e cuida do pedido.",
+      },
+      {
         q: "O que é RRT e quando eu preciso?",
         a: "É o Registro de Responsabilidade Técnica: o documento em que o arquiteto assume a responsabilidade pelo projeto ou pela obra. A prefeitura, o banco ou o condomínio costumam pedir. O Antônio emite o RRT do serviço que for feito.",
       },

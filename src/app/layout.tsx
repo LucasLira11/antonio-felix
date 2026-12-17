@@ -6,6 +6,7 @@ import { DemoBanner } from "@/components/layout/demo-banner";
 import { SkipLink } from "@/components/layout/skip-link";
 import { WhatsappFloat } from "@/components/layout/whatsapp-float";
 import { contact, instagramUrl, site } from "@/content/site";
+import { services } from "@/content/services";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -83,7 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       ...(contact.address ? { streetAddress: contact.address } : {}),
     },
     areaServed: site.serviceArea,
-    knowsAbout: ["Reforma", "Ampliação", "Projeto residencial", "Legalização de imóveis", "Emissão de RRT"],
+    knowsAbout: services.map((s) => s.title),
     ...(instagramUrl() && { sameAs: [instagramUrl()] }),
   };
 
