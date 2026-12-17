@@ -83,7 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       addressCountry: "BR",
       ...(contact.address ? { streetAddress: contact.address } : {}),
     },
-    areaServed: site.serviceArea,
+    areaServed: site.neighborhoods.map((name) => ({ "@type": "Place", name: `${name}, Rio de Janeiro - RJ` })),
     knowsAbout: services.map((s) => s.title),
     ...(instagramUrl() && { sameAs: [instagramUrl()] }),
   };

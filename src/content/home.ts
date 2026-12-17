@@ -15,7 +15,7 @@ export const home = {
     statement:
       "Antes de quebrar parede ou comprar material, você tem um projeto: sabe o que vai ser feito, quanto vai gastar e fica com tudo certo na prefeitura.",
     /** Pontos rápidos logo abaixo do botão. */
-    points: ["Visita para medir a casa ou o terreno", "Projeto explicado em linguagem simples", "Atendimento em Bangu e região"],
+    points: ["Visita para medir a casa ou o terreno", "Projeto explicado em linguagem simples", "Atende Bangu, Realengo, Campo Grande e Padre Miguel"],
   },
 
   /** Comparação "sem projeto × com projeto". */
@@ -86,7 +86,7 @@ export const home = {
       },
       {
         q: "Atende em quais bairros?",
-        a: "Bangu e região. Se você mora em outro bairro, manda mensagem mesmo assim para confirmar.",
+        a: "Bangu, Realengo, Campo Grande e Padre Miguel. Se você mora em outro bairro, manda mensagem mesmo assim para confirmar.",
       },
     ],
   },
