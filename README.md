@@ -146,15 +146,16 @@ mude para `false`.
 
 Checklist antes de divulgar o site:
 
-- [ ] Substituir os exemplos ilustrativos por projetos reais (`demo: false`),
-      com fotos da obra.
-- [ ] Preencher contatos em `site.ts`.
-- [ ] Inserir retrato e textos reais em `about.ts` (`provisional: false`).
-- [ ] Confirmar os serviços em `services.ts` (`confirmed: true`).
-- [ ] Revisar os textos de `home.ts` e a `description` em `site.ts`.
-- [ ] Configurar o formulário (variáveis da Resend), se desejado.
-- [ ] Definir `NEXT_PUBLIC_SITE_URL` com o domínio definitivo.
-- [ ] Mudar `site.demoMode` para `false`.
+- [x] Contatos em `site.ts` (WhatsApp, e-mail, Instagram).
+- [x] Retrato, formação e apresentação em `about.ts`.
+- [x] Serviços confirmados em `services.ts`.
+- [x] Primeira obra real (`apartamento-copacabana`, fotos autorizadas pelo cliente).
+- [x] `site.demoMode` em `false` (site publicado e liberado para o Google).
+- [ ] Frase do Antônio sobre o jeito de trabalhar (`about.philosophy`) — a seção
+      fica escondida até ser preenchida.
+- [ ] Mais obras reais; os exemplos ilustrativos (`demo: true`) podem sair aos poucos.
+- [ ] Formulário de contato (variáveis da Resend), se desejado.
+- [ ] Domínio próprio e `NEXT_PUBLIC_SITE_URL`, se houver.
 
 ## Deploy na Vercel
 

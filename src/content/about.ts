@@ -49,15 +49,21 @@ export const about = {
     ] satisfies TimelineItem[],
   },
 
+  /** Informado pelo Antônio. Acrescente escritórios e obras marcantes quando quiser. */
   experience: {
-    provisional: true,
+    provisional: false,
     items: [
-      { period: "Ano — atual", title: "Atuação atual", place: "Escritório / cidade a informar" },
-      { period: "Ano — Ano", title: "Experiência anterior", place: "Escritório / cidade a informar" },
-      { period: "Ano — Ano", title: "Experiência anterior", place: "Escritório / cidade a informar" },
+      { period: "Há mais de 16 anos", title: "Arquiteto e urbanista", place: "Projetos, obras e documentação — Rio de Janeiro" },
+      { period: "Obra em Copacabana", title: "Responsável técnico, com RRT", place: "Reforma de apartamento" },
     ] satisfies TimelineItem[],
   },
 
+  /**
+   * Jeito de trabalhar — AINDA SEM TEXTO DO ANTÔNIO.
+   * Enquanto `provisional: true`, a seção fica escondida no site publicado.
+   * Para mostrar: troque a frase e o parágrafo pelas palavras dele e
+   * mude para `provisional: false`.
+   */
   philosophy: {
     provisional: true,
     quote:

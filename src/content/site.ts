@@ -32,7 +32,7 @@ export const site = {
    * imagens são provisórios. Mude para `false` quando todo o conteúdo
    * real tiver sido inserido.
    */
-  demoMode: true,
+  demoMode: false,
   /** Ano exibido no rodapé. */
   year: 2026,
 } as const;

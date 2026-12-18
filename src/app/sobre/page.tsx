@@ -53,7 +53,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Jeito de trabalhar */}
+      {/* Jeito de trabalhar — só aparece quando houver o texto do Antônio */}
+      {(!about.philosophy.provisional || site.demoMode) && (
       <section aria-labelledby="way-title" className="on-dark bg-ink text-paper">
         <div className="shell section-y">
           <div className="grid-12 gap-y-8">
@@ -71,9 +72,10 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Formação e experiência */}
-      <section aria-label={about.now.title} className="shell pt-[var(--section)]">
+      <section aria-label={about.now.title} className="shell">
         <div className="border-l-2 border-redline pl-5">
           <p className="annot-lg text-redline">{about.now.title}</p>
           <p className="mt-2 max-w-[60ch]">{about.now.text}</p>

@@ -81,18 +81,16 @@ export function Footer() {
           </Cell>
 
           <Cell title="Notas" className="col-span-2 md:col-span-12">
-            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-              <p className="max-w-2xl text-sm text-fog">
-                {site.demoMode
-                  ? "Versão de demonstração. Alguns textos ainda são provisórios; os projetos marcados como exemplo são ilustrativos, com desenhos esquemáticos."
-                  : `© ${site.year} ${site.name}. Todos os direitos reservados.`}
-              </p>
-            </div>
+            <p className="max-w-2xl text-sm text-fog">
+              {site.demoMode
+                ? "Versão de demonstração. Alguns textos ainda são provisórios; os projetos marcados como exemplo são ilustrativos, com desenhos esquemáticos."
+                : "Os projetos marcados como “Exemplo ilustrativo” mostram, com desenhos, como funciona cada tipo de trabalho. As obras reais estão marcadas como “Obra real”."}
+            </p>
           </Cell>
         </div>
 
         <p className="annot mt-6 text-fog">
-          © {site.year} {site.name}
+          © {site.year} {site.name}. Todos os direitos reservados.
         </p>
       </div>
     </footer>
