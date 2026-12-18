@@ -30,7 +30,7 @@ export const about = {
   /** Montado a partir do que o Antônio informou. Ajuste com as palavras dele. */
   intro: {
     provisional: false,
-    lead: "Arquiteto e urbanista com mais de 16 anos de experiência, atendendo famílias em Bangu, Realengo, Campo Grande e Padre Miguel.",
+    lead: "Arquiteto e urbanista com mais de 16 anos de experiência, baseado em Bangu e atendendo famílias em todo o Rio de Janeiro.",
   },
 
   trajectory: {

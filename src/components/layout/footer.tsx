@@ -76,7 +76,7 @@ export function Footer() {
           </Cell>
 
           <Cell title="Atendimento" className="col-span-1 md:col-span-2">
-            <p className="text-paper">{site.serviceArea}</p>
+            <p className="text-paper first-letter:uppercase">{site.serviceArea}</p>
             <p className="annot mt-3 text-fog">Visita e orçamento combinados pelo WhatsApp</p>
           </Cell>
 

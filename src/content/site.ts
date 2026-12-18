@@ -17,10 +17,8 @@ export const site = {
   discipline: "Arquiteto e Urbanista",
   /** Bairro / cidade — aparece em títulos, rodapé e busca do Google. */
   place: "Bangu, Rio de Janeiro",
-  /** Região atendida (texto livre). */
-  serviceArea: "Bangu, Realengo, Campo Grande e Padre Miguel",
-  /** Bairros atendidos, um por item (usado nos dados para o Google). */
-  neighborhoods: ["Bangu", "Realengo", "Campo Grande", "Padre Miguel"],
+  /** Área de atendimento: a cidade toda. O Antônio é de Bangu (ver `place`). */
+  serviceArea: "todo o Rio de Janeiro",
   /**
    * Descrição curta para o Google e para quando o link é compartilhado.
    * PROVISÓRIO — revisar com o profissional.

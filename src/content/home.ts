@@ -1,7 +1,7 @@
 /**
  * TEXTOS DA PÁGINA INICIAL
  * ---------------------------------------------------------------
- * Linguagem direta, pensada para quem mora em Bangu e região e quer
+ * Linguagem direta, pensada para quem mora no Rio (a partir de Bangu) e quer
  * reformar, ampliar, construir ou legalizar a casa.
  *
  * PROVISÓRIOS — revise com o Antônio antes de publicar.
@@ -10,12 +10,12 @@
 export const home = {
   hero: {
     provisional: true,
-    title: "Arquiteto em Bangu para reformar, ampliar, construir e legalizar a sua casa.",
+    title: "Arquiteto para reformar, ampliar, construir e legalizar a sua casa — em todo o Rio de Janeiro.",
     /** Explicação logo abaixo do título. */
     statement:
       "Antes de quebrar parede ou comprar material, você tem um projeto: sabe o que vai ser feito, quanto vai gastar e fica com tudo certo na prefeitura.",
     /** Pontos rápidos logo abaixo do botão. */
-    points: ["Mais de 16 anos como arquiteto", "Visita para medir a casa ou o terreno", "Atende Bangu, Realengo, Campo Grande e Padre Miguel"],
+    points: ["Mais de 16 anos como arquiteto", "Visita para medir a casa ou o terreno", "Atende todo o Rio de Janeiro"],
   },
 
   /** Comparação "sem projeto × com projeto". */
@@ -86,7 +86,7 @@ export const home = {
       },
       {
         q: "Atende em quais bairros?",
-        a: "Bangu, Realengo, Campo Grande e Padre Miguel. Se você mora em outro bairro, manda mensagem mesmo assim para confirmar.",
+        a: "Todo o Rio de Janeiro. O Antônio é de Bangu, mas atende em qualquer bairro da cidade — é só mandar mensagem com o endereço da obra.",
       },
     ],
   },
