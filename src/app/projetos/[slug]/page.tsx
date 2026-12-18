@@ -41,7 +41,7 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
   if (!project) notFound();
 
   const { next, prev } = getAdjacentProjects(project.slug);
-  const wa = whatsappUrl(`Olá, Antônio! Vi o exemplo "${project.title}" no site e tenho um caso parecido.`);
+  const wa = whatsappUrl(`Olá, Antonio! Vi o exemplo "${project.title}" no site e tenho um caso parecido.`);
 
   return (
     <Page>
@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
           {project.demo ? (
             <p className="mt-5 max-w-[60ch] border-l-2 border-redline pl-4 text-sm text-graphite">
               <strong className="font-medium text-ink">Exemplo ilustrativo</strong> de um tipo de trabalho que o
-              Antônio faz. Não é uma obra real; os desenhos são esquemáticos.
+              Antonio faz. Não é uma obra real; os desenhos são esquemáticos.
             </p>
           ) : (
             <p className="mt-5 flex flex-wrap gap-2 text-sm">
@@ -196,7 +196,7 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
           <div className="flex flex-col items-start justify-between gap-6 bg-paper-deep p-6 md:flex-row md:items-center md:p-10">
             <div>
               <h2 id="cta-title" className="text-2xl font-medium">Tem um caso parecido?</h2>
-              <p className="mt-2 max-w-[48ch] text-graphite">Conta como está a sua casa. O Antônio responde e vocês combinam uma visita.</p>
+              <p className="mt-2 max-w-[48ch] text-graphite">Conta como está a sua casa. O Antonio responde e vocês combinam uma visita.</p>
             </div>
             {wa ? (
               <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-solid group shrink-0">

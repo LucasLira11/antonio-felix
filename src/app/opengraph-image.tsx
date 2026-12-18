@@ -44,8 +44,8 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontFamily: "Serif", fontSize: 196, lineHeight: 0.9, letterSpacing: -6 }}>
-            <span>Antônio</span>
-            <span style={{ fontStyle: "italic" }}>Félix</span>
+            <span>Antonio</span>
+            <span style={{ fontStyle: "italic" }}>Felix</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", marginTop: 18, color: red, fontSize: 18, letterSpacing: 2 }}>
             {/* marca de nível desenhada (triângulo invertido) */}

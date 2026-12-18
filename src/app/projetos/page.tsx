@@ -23,7 +23,7 @@ export default function ProjectsPage() {
             Obras e exemplos de projeto
           </h1>
           <p className="body-lg mt-6 max-w-[56ch] text-graphite">
-            Obras reais em que o Antônio trabalhou, com fotos, e exemplos de como funciona cada tipo de projeto —
+            Obras reais em que o Antonio trabalhou, com fotos, e exemplos de como funciona cada tipo de projeto —
             o que a família pediu, o que precisava resolver e o que foi feito.
           </p>
           {hasDemo && (

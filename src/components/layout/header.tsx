@@ -107,7 +107,7 @@ export function Header() {
             aria-label={`${site.name} — página inicial`}
           >
             <span className="display text-[1.65rem] leading-none tracking-[-0.03em]">
-              Antônio <em className="italic">Félix</em>
+              Antonio <em className="italic">Felix</em>
             </span>
             <span className="annot hidden text-graphite sm:inline" aria-hidden="true">
               / {site.discipline}

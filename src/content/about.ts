@@ -21,13 +21,13 @@ export const about = {
    */
   portrait: {
     src: "/images/sobre/antonio-felix.jpg",
-    alt: "Retrato de Antônio Félix, de camisa polo azul e óculos, sobre fundo claro",
+    alt: "Retrato de Antonio Felix, de camisa polo azul e óculos, sobre fundo claro",
   } as null | { src: string; alt: string },
 
-  /** Informado pelo Antônio. */
+  /** Informado pelo Antonio. */
   experienceLine: "Mais de 16 anos de experiência como arquiteto",
 
-  /** Montado a partir do que o Antônio informou. Ajuste com as palavras dele. */
+  /** Montado a partir do que o Antonio informou. Ajuste com as palavras dele. */
   intro: {
     provisional: false,
     lead: "Arquiteto e urbanista com mais de 16 anos de experiência, baseado em Bangu e atendendo famílias em todo o Rio de Janeiro.",
@@ -36,12 +36,12 @@ export const about = {
   trajectory: {
     provisional: false,
     paragraphs: [
-      "Formado em Arquitetura e Urbanismo pelas Faculdades Integradas Silva e Souza, o Antônio acompanha a casa do começo ao fim: projeto de casa nova, estudo de viabilidade, reformas e ampliações — e a documentação, com legalização do imóvel, regularização de IPTU e emissão de RRT.",
+      "Formado em Arquitetura e Urbanismo pelas Faculdades Integradas Silva e Souza, o Antonio acompanha a casa do começo ao fim: projeto de casa nova, estudo de viabilidade, reformas e ampliações — e a documentação, com legalização do imóvel, regularização de IPTU e emissão de RRT.",
       "Também cuida da parte prática: consultoria em impermeabilização, instalações elétricas de baixa tensão e pintura. O atendimento é residencial, para casas e apartamentos.",
     ],
   },
 
-  /** Informado pelo Antônio. */
+  /** Informado pelo Antonio. */
   education: {
     provisional: false,
     items: [
@@ -49,7 +49,7 @@ export const about = {
     ] satisfies TimelineItem[],
   },
 
-  /** Informado pelo Antônio. Acrescente escritórios e obras marcantes quando quiser. */
+  /** Informado pelo Antonio. Acrescente escritórios e obras marcantes quando quiser. */
   experience: {
     provisional: false,
     items: [
@@ -59,7 +59,7 @@ export const about = {
   },
 
   /**
-   * Jeito de trabalhar — AINDA SEM TEXTO DO ANTÔNIO.
+   * Jeito de trabalhar — AINDA SEM TEXTO DO ANTONIO.
    * Enquanto `provisional: true`, a seção fica escondida no site publicado.
    * Para mostrar: troque a frase e o parágrafo pelas palavras dele e
    * mude para `provisional: false`.
@@ -67,13 +67,13 @@ export const about = {
   philosophy: {
     provisional: true,
     quote:
-      "Espaço para uma frase do Antônio sobre o jeito dele de trabalhar — escrita com as palavras dele.",
+      "Espaço para uma frase do Antonio sobre o jeito dele de trabalhar — escrita com as palavras dele.",
     paragraphs: [
       "Texto provisório: como é atender cada família, ouvir o que ela precisa, respeitar o orçamento e acompanhar até a casa ficar pronta e regularizada.",
     ],
   },
 
-  /** Cursos e treinamentos (com fotos enviadas pelo Antônio). */
+  /** Cursos e treinamentos (com fotos enviadas pelo Antonio). */
   trainings: [
     {
       title: "Treinamento em fechadura eletrônica e videoporteiro",
@@ -86,7 +86,7 @@ export const about = {
     },
   ],
 
-  /** Informado pelo Antônio: o que ele está estudando agora. */
+  /** Informado pelo Antonio: o que ele está estudando agora. */
   now: {
     title: "Estudando agora",
     text: "Retomando a prática no Revit, com a metodologia BIM — o projeto feito como um modelo 3D da casa, com paredes, medidas e materiais ligados entre si, o que ajuda a enxergar a obra antes de ela começar.",

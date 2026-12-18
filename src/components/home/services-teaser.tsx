@@ -11,7 +11,7 @@ export function ServicesTeaser() {
     <section aria-labelledby="services-title" className="shell pb-[var(--section)]">
       <SectionLabel>Serviços</SectionLabel>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
-        <h2 id="services-title" className="display-md max-w-[22ch]">O que o Antônio faz</h2>
+        <h2 id="services-title" className="display-md max-w-[22ch]">O que o Antonio faz</h2>
         <p className="text-graphite">Atendimento residencial em {site.serviceArea}.</p>
       </div>
 

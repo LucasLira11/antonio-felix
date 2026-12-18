@@ -1,14 +1,14 @@
 /**
  * SERVIÇOS
  * ---------------------------------------------------------------
- * Serviços confirmados pelo Antônio, organizados em três grupos:
+ * Serviços confirmados pelo Antonio, organizados em três grupos:
  *   Projeto — casa nova e estudo de viabilidade
  *   Obra — obras e reformas, pintura, elétrica de baixa tensão e
  *          consultoria em impermeabilização
  *   Documentação — legalização, regularização de IPTU e RRT
  * Atendimento RESIDENCIAL (no momento não está fazendo obra comercial).
  *
- * Os textos de cada serviço ainda são PROVISÓRIOS — revise com o Antônio.
+ * Os textos de cada serviço ainda são PROVISÓRIOS — revise com o Antonio.
  *
  * Para adicionar um serviço, copie um item, troque os textos e escolha o
  * grupo. `examples` lista slugs de projetos (src/content/projects.ts).
@@ -78,7 +78,7 @@ export const services: Service[] = [
     group: "obra",
     title: "Consultoria em impermeabilização",
     summary:
-      "Laje vazando, parede com infiltração, mofo que não sai: o Antônio identifica de onde vem a água e indica a solução e o material certo, para não gastar à toa.",
+      "Laje vazando, parede com infiltração, mofo que não sai: o Antonio identifica de onde vem a água e indica a solução e o material certo, para não gastar à toa.",
     scope: ["Vistoria no local", "Diagnóstico da causa", "Indicação da solução e do material"],
     confirmed: true,
   },
@@ -116,7 +116,7 @@ export const services: Service[] = [
     group: "documentacao",
     title: "Regularização de IPTU",
     summary:
-      "Quando o cadastro do imóvel na prefeitura não bate com a casa real — área errada, construção que não aparece, dados desatualizados — o Antônio cuida da regularização.",
+      "Quando o cadastro do imóvel na prefeitura não bate com a casa real — área errada, construção que não aparece, dados desatualizados — o Antonio cuida da regularização.",
     scope: ["Conferência do cadastro do imóvel", "Medição da área construída", "Pedido de regularização na prefeitura"],
     confirmed: true,
   },
@@ -143,7 +143,7 @@ export const process = {
   provisional: true,
   steps: [
     { n: "01", title: "Conversa", text: "Você conta pelo WhatsApp o que quer fazer. Já dá para tirar as primeiras dúvidas e combinar uma visita." },
-    { n: "02", title: "Visita e medição", text: "O Antônio vai até a casa ou o terreno, mede tudo e entende a situação do imóvel." },
+    { n: "02", title: "Visita e medição", text: "O Antonio vai até a casa ou o terreno, mede tudo e entende a situação do imóvel." },
     { n: "03", title: "Projeto", text: "Você vê a proposta, opina, ajusta — e recebe o projeto pronto para a obra." },
     { n: "04", title: "Prefeitura", text: "Quando precisa de aprovação ou legalização, o processo é preparado e acompanhado até o fim." },
   ],

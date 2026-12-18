@@ -9,7 +9,7 @@ import type { DrawingKey } from "@/components/drawings/drawings";
  *
  * Conteúdo atual:
  *   - "apartamento-copacabana" é uma OBRA REAL (`demo: false`), com fotos
- *     enviadas pelo Antônio, em que ele foi o responsável técnico (RRT).
+ *     enviadas pelo Antonio, em que ele foi o responsável técnico (RRT).
  *   - Os demais são EXEMPLOS ILUSTRATIVOS (`demo: true`) dos tipos de
  *     trabalho que ele faz, com desenhos esquemáticos — não são obras reais.
  *
@@ -38,7 +38,7 @@ export type Project = {
   summary: string;
   /** Texto livre sobre a obra (usado nas obras reais). */
   description?: string[];
-  /** O papel do Antônio na obra, ex.: "Responsável técnico (RRT)". */
+  /** O papel do Antonio na obra, ex.: "Responsável técnico (RRT)". */
   role?: string;
   /** O que a família pediu. */
   request?: string;
@@ -74,16 +74,16 @@ export const projects: Project[] = [
     slug: COPA,
     title: "Reforma de apartamento em Copacabana",
     service: "Reforma e ampliação",
-    summary: "Obra de reforma em que o Antônio foi o responsável técnico, com emissão do RRT.",
+    summary: "Obra de reforma em que o Antonio foi o responsável técnico, com emissão do RRT.",
     role: "Responsável técnico, com RRT",
     description: [
       "Reforma de um apartamento em Copacabana, com cozinha, banheiros, quartos e sala.",
-      "O Antônio atuou como responsável técnico da obra e emitiu o RRT (Registro de Responsabilidade Técnica) — o documento que registra quem responde tecnicamente pelo serviço. Em reforma de apartamento, ele costuma ser pedido pelo condomínio antes de a obra começar.",
+      "O Antonio atuou como responsável técnico da obra e emitiu o RRT (Registro de Responsabilidade Técnica) — o documento que registra quem responde tecnicamente pelo serviço. Em reforma de apartamento, ele costuma ser pedido pelo condomínio antes de a obra começar.",
     ],
     specs: [
       { label: "Local", value: "Copacabana, Rio de Janeiro" },
       { label: "Tipo", value: "Reforma de apartamento" },
-      { label: "Papel do Antônio", value: "Responsável técnico" },
+      { label: "Papel do Antonio", value: "Responsável técnico" },
       { label: "Documento", value: "RRT emitido" },
     ],
     photos: [

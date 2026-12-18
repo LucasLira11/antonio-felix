@@ -1,10 +1,10 @@
-# Antônio Félix — Arquitetura
+# Antonio Felix — Arquitetura
 
-Site institucional e portfólio de Antônio Félix.
+Site institucional e portfólio de Antonio Felix.
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4.
 
 > **Estado atual: versão de demonstração.** Projetos, textos e fotografias são
-> provisórios e ilustrativos. Nenhum projeto exibido é obra de Antônio Félix.
+> provisórios e ilustrativos. Nenhum projeto exibido é obra de Antonio Felix.
 > Veja [Publicar com conteúdo real](#publicar-com-conteúdo-real).
 
 A direção de arte (conceito, paleta, tipografia, grade e linguagem fotográfica)
@@ -151,7 +151,7 @@ Checklist antes de divulgar o site:
 - [x] Serviços confirmados em `services.ts`.
 - [x] Primeira obra real (`apartamento-copacabana`, fotos autorizadas pelo cliente).
 - [x] `site.demoMode` em `false` (site publicado e liberado para o Google).
-- [ ] Frase do Antônio sobre o jeito de trabalhar (`about.philosophy`) — a seção
+- [ ] Frase do Antonio sobre o jeito de trabalhar (`about.philosophy`) — a seção
       fica escondida até ser preenchida.
 - [ ] Mais obras reais; os exemplos ilustrativos (`demo: true`) podem sair aos poucos.
 - [ ] Formulário de contato (variáveis da Resend), se desejado.

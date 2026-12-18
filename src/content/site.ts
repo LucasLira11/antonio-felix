@@ -10,21 +10,21 @@
  */
 
 export const site = {
-  name: "Antônio Félix",
+  name: "Antonio Felix",
   /** Forma curta usada no monograma e em espaços reduzidos. */
   monogram: "AF",
   /** Profissão exibida junto ao nome. */
   discipline: "Arquiteto e Urbanista",
   /** Bairro / cidade — aparece em títulos, rodapé e busca do Google. */
   place: "Bangu, Rio de Janeiro",
-  /** Área de atendimento: a cidade toda. O Antônio é de Bangu (ver `place`). */
+  /** Área de atendimento: a cidade toda. O Antonio é de Bangu (ver `place`). */
   serviceArea: "todo o Rio de Janeiro",
   /**
    * Descrição curta para o Google e para quando o link é compartilhado.
    * PROVISÓRIO — revisar com o profissional.
    */
   description:
-    "Antônio Félix, arquiteto e urbanista em Bangu, Rio de Janeiro. Projeto de casa nova, obras e reformas residenciais, impermeabilização, elétrica, pintura, legalização do imóvel, regularização de IPTU e RRT.",
+    "Antonio Felix, arquiteto e urbanista em Bangu, Rio de Janeiro. Projeto de casa nova, obras e reformas residenciais, impermeabilização, elétrica, pintura, legalização do imóvel, regularização de IPTU e RRT.",
   locale: "pt_BR",
   /**
    * Modo de demonstração.
@@ -41,7 +41,7 @@ export const contact = {
   /** Número completo com DDI e DDD, apenas dígitos. Ex.: "5511999999999" */
   whatsapp: "5521991004627" as string | null,
   /** Mensagem inicial sugerida ao abrir o WhatsApp. */
-  whatsappMessage: "Olá, Antônio! Vi seu site e queria conversar sobre uma obra.",
+  whatsappMessage: "Olá, Antonio! Vi seu site e queria conversar sobre uma obra.",
   /** Ex.: "contato@antoniofelix.com.br" */
   email: "afelixsoul@gmail.com" as string | null,
   /** Apenas o usuário, sem @. Ex.: "antoniofelix.arq" */

@@ -23,7 +23,7 @@ export default function ServicesPage() {
     <Page>
       <section aria-labelledby="services-title" className="shell pb-12 pt-12 md:pt-20">
         <SectionLabel>Serviços</SectionLabel>
-        <h1 id="services-title" className="display-lg mt-4 max-w-[20ch]">O que o Antônio faz</h1>
+        <h1 id="services-title" className="display-lg mt-4 max-w-[20ch]">O que o Antonio faz</h1>
         <p className="body-lg mt-6 max-w-[56ch] text-graphite">
           Do projeto à obra e à documentação. Atendimento residencial em {site.serviceArea} — no momento, sem obras
           comerciais.
@@ -52,7 +52,7 @@ export default function ServicesPage() {
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {servicesInGroup(g.id).map((s) => {
               const examples = (s.examples ?? []).map(getProject).filter((p): p is Project => Boolean(p));
-              const serviceWa = whatsappUrl(`Olá, Antônio! Vi no site o serviço "${s.title}" e queria conversar.`);
+              const serviceWa = whatsappUrl(`Olá, Antonio! Vi no site o serviço "${s.title}" e queria conversar.`);
               return (
                 <article key={s.id} id={s.id} aria-labelledby={`t-${s.id}`} className="scroll-mt-28">
                   <Reveal className="flex h-full flex-col border border-ink/20 p-6 md:p-8">
@@ -102,7 +102,7 @@ export default function ServicesPage() {
         <div className="flex flex-col items-start justify-between gap-6 bg-paper-deep p-6 md:flex-row md:items-center md:p-10">
           <div>
             <h2 id="services-cta" className="text-2xl font-medium">Não sabe qual serviço é o seu?</h2>
-            <p className="mt-2 max-w-[48ch] text-graphite">Conta o que você quer fazer na casa. O Antônio explica o caminho.</p>
+            <p className="mt-2 max-w-[48ch] text-graphite">Conta o que você quer fazer na casa. O Antonio explica o caminho.</p>
           </div>
           {wa ? (
             <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-solid group shrink-0">

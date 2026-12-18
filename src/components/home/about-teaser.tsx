@@ -6,7 +6,7 @@ import { SectionLabel } from "@/components/ui/annotations";
 import { ArrowRight, Check } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
 
-/** Quem é o Antônio — foto e os fatos principais, para gerar confiança. */
+/** Quem é o Antonio — foto e os fatos principais, para gerar confiança. */
 export function AboutTeaser() {
   const formation = about.education.items[0];
   return (
@@ -40,7 +40,7 @@ export function AboutTeaser() {
             </li>
           </ul>
           <Link href="/sobre" className="group mt-7 inline-flex items-center gap-2 font-medium">
-            <span className="link-draw">Conheça o Antônio</span>
+            <span className="link-draw">Conheça o Antonio</span>
             <ArrowRight className="arrow" />
           </Link>
         </Reveal>

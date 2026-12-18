@@ -6,7 +6,7 @@ import { LevelLine, Provisional } from "@/components/ui/annotations";
 import { ArrowRight, Check } from "@/components/ui/icons";
 
 /**
- * Primeira tela: diz em uma frase o que o Antônio faz, para quem e onde,
+ * Primeira tela: diz em uma frase o que o Antonio faz, para quem e onde,
  * com o botão de WhatsApp e um desenho que mostra o tipo de trabalho.
  */
 export function Hero() {
@@ -35,7 +35,7 @@ export function Hero() {
               </a>
             ) : (
               <Link href="/contato" className="btn btn-solid group">
-                Falar com o Antônio
+                Falar com o Antonio
                 <ArrowRight className="arrow" />
               </Link>
             )}

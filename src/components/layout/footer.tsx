@@ -24,7 +24,7 @@ export function Footer() {
     <footer className="on-dark bg-ink text-paper" aria-labelledby="footer-title">
       <div className="shell pb-8 pt-20 md:pt-28">
         <h2 id="footer-title" className="display-xl mb-14 md:mb-20">
-          Antônio <em className="italic">Félix</em>
+          Antonio <em className="italic">Felix</em>
         </h2>
 
         <div className="grid grid-cols-2 border-l border-t border-paper/20 md:grid-cols-12">

@@ -1,4 +1,4 @@
-# Direção de arte — Antônio Félix
+# Direção de arte — Antonio Felix
 
 ## Conceito: “Folha de projeto”
 
@@ -6,7 +6,7 @@ O site é tratado como um **conjunto de pranchas técnicas editado como revista*
 
 A ideia central é simples: **o desenho técnico é a grade invisível; a fotografia e a tipografia são a arquitetura construída sobre ela.** O resultado deve parecer rigoroso como um caderno de obra e sensível como uma revista de arquitetura.
 
-Elemento assinatura: a **linha de terra (±0,00)**. Na primeira tela, o nome “Antônio Félix” se apoia sobre uma linha de nível vermelha, como uma edificação apoiada no terreno, e a fotografia começa exatamente abaixo dela. A mesma notação reaparece como divisor ao longo do site.
+Elemento assinatura: a **linha de terra (±0,00)**. Na primeira tela, o nome “Antonio Felix” se apoia sobre uma linha de nível vermelha, como uma edificação apoiada no terreno, e a fotografia começa exatamente abaixo dela. A mesma notação reaparece como divisor ao longo do site.
 
 ## Paleta
 

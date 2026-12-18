@@ -47,20 +47,20 @@ export default function AboutPage() {
                 <Image src={about.portrait.src} alt={about.portrait.alt} fill priority sizes="(min-width: 768px) 33vw, 50vw" className="object-cover" />
               </div>
             ) : (
-              <PhotoSlot ratio="4 / 5" label="Foto do Antônio — a inserir" />
+              <PhotoSlot ratio="4 / 5" label="Foto do Antonio — a inserir" />
             )}
           </div>
         </div>
       </section>
 
-      {/* Jeito de trabalhar — só aparece quando houver o texto do Antônio */}
+      {/* Jeito de trabalhar — só aparece quando houver o texto do Antonio */}
       {(!about.philosophy.provisional || site.demoMode) && (
       <section aria-labelledby="way-title" className="on-dark bg-ink text-paper">
         <div className="shell section-y">
           <div className="grid-12 gap-y-8">
             <div className="col-span-12 md:col-span-5">
               <SectionLabel tone="dark">Jeito de trabalhar</SectionLabel>
-              <h2 id="way-title" className="display-md mt-4">Como o Antônio atende</h2>
+              <h2 id="way-title" className="display-md mt-4">Como o Antonio atende</h2>
               {about.philosophy.provisional && <Provisional tone="dark" className="mt-4" />}
             </div>
             <Reveal className="col-span-12 md:col-span-6 md:col-start-7">
