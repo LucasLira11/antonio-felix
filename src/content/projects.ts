@@ -7,11 +7,11 @@ import type { DrawingKey } from "@/components/drawings/drawings";
  * o que precisava resolver, o que o projeto fez e o que foi entregue —
  * com um desenho de ANTES e DEPOIS e, quando houver, fotos da obra.
  *
- * ATENÇÃO — conteúdo atual:
- *   Os projetos desta lista são EXEMPLOS ILUSTRATIVOS (`demo: true`) dos
- *   tipos de trabalho que o Antônio faz. NÃO são obras reais, e os
- *   desenhos são esquemas explicativos. Substitua pelos projetos reais
- *   (com fotos da obra) antes de publicar.
+ * Conteúdo atual:
+ *   - "apartamento-copacabana" é uma OBRA REAL (`demo: false`), com fotos
+ *     enviadas pelo Antônio, em que ele foi o responsável técnico (RRT).
+ *   - Os demais são EXEMPLOS ILUSTRATIVOS (`demo: true`) dos tipos de
+ *     trabalho que ele faz, com desenhos esquemáticos — não são obras reais.
  *
  * Para adicionar um projeto real:
  *   1. Coloque as fotos em /public/images/projetos/<slug>/ (01.jpg, 02.jpg…).
@@ -36,18 +36,23 @@ export type Project = {
   service: ServiceType;
   /** Uma ou duas linhas para a listagem. */
   summary: string;
+  /** Texto livre sobre a obra (usado nas obras reais). */
+  description?: string[];
+  /** O papel do Antônio na obra, ex.: "Responsável técnico (RRT)". */
+  role?: string;
   /** O que a família pediu. */
-  request: string;
+  request?: string;
   /** O que precisava ser resolvido. */
-  problems: string[];
+  problems?: string[];
   /** O que o projeto fez. */
-  solution: string[];
+  solution?: string[];
   /** O que foi entregue ao cliente. */
-  deliverables: string[];
+  deliverables?: string[];
   /** Ficha livre: adicione ou remova linhas. */
   specs: { label: string; value: string }[];
-  before: { drawing: DrawingKey; caption: string };
-  after: { drawing: DrawingKey; caption: string };
+  /** Desenhos de antes e depois (opcionais). */
+  before?: { drawing: DrawingKey; caption: string };
+  after?: { drawing: DrawingKey; caption: string };
   /** Fotos reais da obra (opcional). */
   photos: ProjectImage[];
   location: string;
@@ -55,7 +60,49 @@ export type Project = {
   demo: boolean;
 };
 
+const photo = (slug: string, n: number, alt: string, orientation: ProjectImage["orientation"] = "portrait", caption?: string): ProjectImage => ({
+  src: `/images/projetos/${slug}/${String(n).padStart(2, "0")}.jpg`,
+  alt,
+  orientation,
+  caption,
+});
+
+const COPA = "apartamento-copacabana";
+
 export const projects: Project[] = [
+  {
+    slug: COPA,
+    title: "Reforma de apartamento em Copacabana",
+    service: "Reforma e ampliação",
+    summary: "Obra de reforma em que o Antônio foi o responsável técnico, com emissão do RRT.",
+    role: "Responsável técnico, com RRT",
+    description: [
+      "Reforma de um apartamento em Copacabana, com cozinha, banheiros, quartos e sala.",
+      "O Antônio atuou como responsável técnico da obra e emitiu o RRT (Registro de Responsabilidade Técnica) — o documento que registra quem responde tecnicamente pelo serviço. Em reforma de apartamento, ele costuma ser pedido pelo condomínio antes de a obra começar.",
+    ],
+    specs: [
+      { label: "Local", value: "Copacabana, Rio de Janeiro" },
+      { label: "Tipo", value: "Reforma de apartamento" },
+      { label: "Papel do Antônio", value: "Responsável técnico" },
+      { label: "Documento", value: "RRT emitido" },
+    ],
+    photos: [
+      photo(COPA, 1, "Sala com piso de taco em espinha de peixe, paredes claras e sanca de gesso", "portrait", "Sala"),
+      photo(COPA, 2, "Sala com ar-condicionado, sanca de gesso e piso de taco", "portrait", "Sala"),
+      photo(COPA, 3, "Cozinha com armários cinza e brancos, bancada de granito e piso claro", "portrait", "Cozinha"),
+      photo(COPA, 4, "Cooktop e forno embutidos em bancada de granito, com coifa de vidro", "portrait", "Cozinha"),
+      photo(COPA, 5, "Cozinha vista em direção à porta, com geladeira e armários altos", "portrait", "Cozinha"),
+      photo(COPA, 6, "Bancada branca com duas banquetas", "landscape", "Bancada"),
+      photo(COPA, 7, "Cuba quadrada sobre bancada de pedra, com parede de revestimento em ondas", "portrait", "Lavabo"),
+      photo(COPA, 8, "Banheiro com bacia, cuba sobre bancada de pedra e revestimento claro", "portrait", "Banheiro"),
+      photo(COPA, 9, "Banheiro com bancada de pedra e box de vidro", "portrait", "Banheiro"),
+      photo(COPA, 10, "Box de banheiro com nicho na parede e chuveiro", "portrait", "Banheiro"),
+      photo(COPA, 11, "Quarto com piso laminado, ar-condicionado e portas brancas", "portrait", "Quarto"),
+      photo(COPA, 12, "Corredor com piso laminado e portas para os quartos e o banheiro", "portrait", "Corredor"),
+    ],
+    location: "Copacabana, Rio de Janeiro",
+    demo: false,
+  },
   {
     slug: "mais-um-andar",
     title: "Mais um andar sobre a laje",

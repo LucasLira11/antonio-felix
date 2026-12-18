@@ -84,7 +84,7 @@ export function Footer() {
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <p className="max-w-2xl text-sm text-fog">
                 {site.demoMode
-                  ? "Versão de demonstração. Textos provisórios; os projetos são exemplos ilustrativos com desenhos esquemáticos, não obras reais."
+                  ? "Versão de demonstração. Alguns textos ainda são provisórios; os projetos marcados como exemplo são ilustrativos, com desenhos esquemáticos."
                   : `© ${site.year} ${site.name}. Todos os direitos reservados.`}
               </p>
             </div>

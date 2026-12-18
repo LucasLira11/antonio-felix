@@ -10,7 +10,7 @@ export function DemoBanner() {
         <span className="text-fog">
           <span className="sm:hidden">Conteúdo provisório e ilustrativo.</span>
           <span className="hidden sm:inline">
-            Textos provisórios; os projetos são exemplos ilustrativos, não obras de {site.name}.
+            Alguns textos ainda são provisórios; projetos marcados como exemplo são ilustrativos.
           </span>
         </span>
       </p>

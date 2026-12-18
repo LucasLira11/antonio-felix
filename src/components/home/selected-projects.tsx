@@ -16,7 +16,7 @@ export function SelectedProjects() {
     <section aria-labelledby="selected-title" className="shell section-y">
       <SectionLabel>Na prática</SectionLabel>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
-        <h2 id="selected-title" className="display-md max-w-[22ch]">Como fica cada tipo de projeto</h2>
+        <h2 id="selected-title" className="display-md max-w-[22ch]">Obras e exemplos de projeto</h2>
         <Link href="/projetos" className="group inline-flex items-center gap-2 font-medium">
           <span className="link-draw">Ver todos</span>
           <ArrowRight className="arrow" />
@@ -24,8 +24,8 @@ export function SelectedProjects() {
       </div>
       {hasDemo && (
         <p className="mt-4 max-w-[60ch] text-sm text-graphite">
-          Exemplos ilustrativos dos trabalhos que o Antônio faz, com desenhos esquemáticos — não são obras reais.
-          Em vermelho, o que o projeto muda.
+          Obras reais estão marcadas como “Obra real”. Os demais são exemplos ilustrativos, com desenhos
+          esquemáticos — em vermelho, o que o projeto muda.
         </p>
       )}
       <ul className="mt-10 grid gap-6 md:grid-cols-2">

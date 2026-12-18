@@ -67,6 +67,19 @@ export const about = {
     ],
   },
 
+  /** Cursos e treinamentos (com fotos enviadas pelo Antônio). */
+  trainings: [
+    {
+      title: "Treinamento em fechadura eletrônica e videoporteiro",
+      text: "Instalação e ligação de fechadura eletrônica, videoporteiro e interfone — parte da atualização em instalações elétricas de baixa tensão.",
+      photos: [
+        { src: "/images/sobre/treinamento/01.jpg", alt: "Videoporteiro sobre a bancada durante o treinamento, com chave de fenda e fios" },
+        { src: "/images/sobre/treinamento/02.jpg", alt: "Fechadura eletrônica e placa de interfone abertas na bancada, com a fiação sendo ligada" },
+        { src: "/images/sobre/treinamento/03.jpg", alt: "Detalhe da placa eletrônica do interfone ao lado da fechadura" },
+      ],
+    },
+  ],
+
   /** Informado pelo Antônio: o que ele está estudando agora. */
   now: {
     title: "Estudando agora",

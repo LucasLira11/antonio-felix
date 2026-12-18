@@ -44,7 +44,7 @@ export const home = {
   },
 
   /** Slugs dos projetos mostrados na página inicial (ordem importa). */
-  selectedProjects: ["mais-um-andar", "cozinha-aberta", "casa-nova-terreno", "legalizacao-puxadinho"],
+  selectedProjects: ["apartamento-copacabana", "mais-um-andar", "casa-nova-terreno", "legalizacao-puxadinho"],
 
   /** Dúvidas frequentes. Edite, remova ou adicione perguntas à vontade. */
   faq: {

@@ -70,7 +70,7 @@ export const services: Service[] = [
     summary:
       "Para quem quer mudar a casa que já tem: reformar, aumentar um cômodo, abrir a cozinha, aproveitar a laje ou subir mais um andar — com tudo planejado antes de quebrar a primeira parede.",
     scope: ["Visita e medição da casa", "Projeto da reforma ou ampliação", "Mais um andar / laje", "Acompanhamento da obra"],
-    examples: ["mais-um-andar", "cozinha-aberta"],
+    examples: ["apartamento-copacabana", "mais-um-andar", "cozinha-aberta"],
     confirmed: true,
   },
   {
@@ -127,6 +127,7 @@ export const services: Service[] = [
     summary:
       "O RRT (Registro de Responsabilidade Técnica) é o documento em que o arquiteto assume a responsabilidade técnica por um projeto ou obra. Costuma ser pedido pela prefeitura, por bancos e por condomínios.",
     scope: ["RRT de projeto", "RRT de obra ou reforma", "Responsabilidade técnica com segurança"],
+    examples: ["apartamento-copacabana"],
     confirmed: true,
   },
 ];

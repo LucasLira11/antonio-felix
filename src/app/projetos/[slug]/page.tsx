@@ -61,15 +61,23 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
             {project.title}
           </h1>
           <p className="body-lg mt-6 max-w-[56ch] text-graphite">{project.summary}</p>
-          {project.demo && (
+          {project.demo ? (
             <p className="mt-5 max-w-[60ch] border-l-2 border-redline pl-4 text-sm text-graphite">
               <strong className="font-medium text-ink">Exemplo ilustrativo</strong> de um tipo de trabalho que o
               Antônio faz. Não é uma obra real; os desenhos são esquemáticos.
+            </p>
+          ) : (
+            <p className="mt-5 flex flex-wrap gap-2 text-sm">
+              <span className="inline-flex items-center gap-2 bg-ink px-3 py-1.5 font-medium text-paper">
+                <Check className="h-3.5 w-3.5 text-redline-lt" /> Obra real
+              </span>
+              {project.role && <span className="border border-ink/25 px-3 py-1.5 font-medium">{project.role}</span>}
             </p>
           )}
         </header>
 
         {/* Antes e depois */}
+        {project.before && project.after && (
         <section aria-labelledby="compare-title" className="shell mt-12">
           <h2 id="compare-title" className="sr-only">Antes e depois</h2>
           <div className="grid gap-6 md:grid-cols-2">
@@ -87,14 +95,36 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
             ))}
           </div>
         </section>
+        )}
+
+        {/* Fotos da obra (obras reais vêm logo no começo) */}
+        {!project.demo && project.photos.length > 0 && (
+          <section aria-labelledby="gallery-title" className="shell mt-12">
+            <h2 id="gallery-title" className="sr-only">Fotos da obra</h2>
+            <ProjectGallery images={project.photos} title={project.title} />
+            <p className="mt-3 text-sm text-graphite">Toque numa foto para ampliar.</p>
+          </section>
+        )}
 
         {/* O pedido + ficha */}
         <section aria-labelledby="request-title" className="shell section-y">
           <div className="grid-12 gap-y-10">
             <div className="col-span-12 lg:col-span-7">
-              <SectionLabel>1. O pedido</SectionLabel>
-              <h2 id="request-title" className="display-md mt-4">O que a família queria</h2>
-              <p className="body-lg mt-6 max-w-[60ch]">{project.request}</p>
+              {project.request ? (
+                <>
+                  <SectionLabel>1. O pedido</SectionLabel>
+                  <h2 id="request-title" className="display-md mt-4">O que a família queria</h2>
+                  <p className="body-lg mt-6 max-w-[60ch]">{project.request}</p>
+                </>
+              ) : (
+                <>
+                  <SectionLabel>A obra</SectionLabel>
+                  <h2 id="request-title" className="display-md mt-4">Sobre o trabalho</h2>
+                  {project.description?.map((para, i) => (
+                    <p key={i} className={i === 0 ? "body-lg mt-6 max-w-[60ch]" : "mt-4 max-w-[60ch] text-graphite"}>{para}</p>
+                  ))}
+                </>
+              )}
             </div>
             <aside aria-label="Resumo do projeto" className="col-span-12 md:col-span-8 lg:col-span-4 lg:col-start-9">
               <dl className="border border-ink">
@@ -110,6 +140,7 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
         </section>
 
         {/* Problemas e solução */}
+        {project.problems && project.solution && project.deliverables && (
         <section aria-label="O que precisava resolver e o que o projeto fez" className="shell pb-[var(--section)]">
           <div className="grid gap-6 md:grid-cols-2">
             <Reveal className="border border-ink/20 p-6 md:p-8">
@@ -150,9 +181,10 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
             </ul>
           </div>
         </section>
+        )}
 
-        {/* Fotos reais, quando houver */}
-        {project.photos.length > 0 && (
+        {/* Fotos dos exemplos, quando houver */}
+        {project.demo && project.photos.length > 0 && (
           <section aria-labelledby="gallery-title" className="shell pb-[var(--section)]">
             <h2 id="gallery-title" className="display-md mb-10 border-b border-ink pb-4">Fotos da obra</h2>
             <ProjectGallery images={project.photos} title={project.title} />

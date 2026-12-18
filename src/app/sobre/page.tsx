@@ -87,6 +87,27 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Cursos e treinamentos */}
+      {about.trainings.length > 0 && (
+        <section aria-labelledby="trainings-title" className="shell pb-[var(--section)]">
+          <SectionLabel>Atualização</SectionLabel>
+          <h2 id="trainings-title" className="display-md mt-4">Cursos e treinamentos</h2>
+          {about.trainings.map((t) => (
+            <div key={t.title} className="mt-8 border border-ink/20 p-6 md:p-8">
+              <h3 className="text-xl font-medium">{t.title}</h3>
+              <p className="mt-2 max-w-[60ch] text-graphite">{t.text}</p>
+              <ul className="mt-6 grid grid-cols-3 gap-3 md:max-w-2xl">
+                {t.photos.map((ph) => (
+                  <li key={ph.src} className="relative aspect-[3/4] overflow-hidden bg-paper-deep">
+                    <Image src={ph.src} alt={ph.alt} fill sizes="(min-width: 768px) 220px, 30vw" quality={75} className="object-cover" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      )}
+
       {/* Serviços */}
       <section aria-labelledby="about-services" className="shell pb-[var(--section)]">
         <SectionLabel>Serviços</SectionLabel>
